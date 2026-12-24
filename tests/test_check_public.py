@@ -39,7 +39,8 @@ def folder(tmp_path):
 
 
 def git(root, *args):
-    return subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=1+test@users.noreply.github.com", "-c", "core.autocrlf=false", *args],
+    return subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=1+test@users.noreply.github.com", "-c", "core.autocrlf=false",
+                           "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args],
                           cwd=root, check=True, capture_output=True, text=True).stdout
 
 
@@ -140,6 +141,53 @@ def test_history_finds_a_personal_email_and_a_value_in_a_message(folder):
     assert "email or login" in found and "real artefact value or log file name" in found and "mail.example" not in found
 
 
+SIGNATURE = "-----BEG" + "IN {0} SIGNATURE-----\n \n " + ("wsFcBAABCAAQBQJn/AA" + "AAC3NzaC1lZDI1NTE5+0123456789" + "0123456789\n ") * 3 + "=x1Yz\n -----END {0} SIGNATURE-----"
+KEY = "-----BEG" + "IN OPENSSH PRIVATE KEY-----"
+
+
+def signed(folder, signature, message="Update README\n"):
+    """A commit as GitHub's website makes it: GitHub is the committer, and the signature is in the header."""
+    git(folder, "init", "-q")
+    git(folder, "add", "-A")
+    who = "1+test@users.noreply.github.com> 1766600000 +0000"
+    text = f"tree {git(folder, 'write-tree')}author Test <{who}\ncommitter GitHub <noreply@" + f"github.com> 1766600000 +0000\ngpgsig {signature}\n \n\n{message}"
+    key = subprocess.run(["git", "hash-object", "-t", "commit", "-w", "--stdin"], cwd=folder, input=text.encode(), check=True, capture_output=True).stdout
+    git(folder, "update-ref", "refs/heads/main", key.decode().strip())
+
+
+@pytest.mark.parametrize("kind", ["PGP", "SSH"])
+def test_a_signed_commit_from_the_website_passes(folder, kind):
+    signed(folder, SIGNATURE.format(kind))
+    assert check.history(folder, {FAKE}) == []
+    assert check.unsigned(check.git(folder, "cat-file", "commit", "main")).endswith(b" +0000\n\nUpdate README\n")
+
+
+@pytest.mark.parametrize("place", ["message", "signature", "inside the signature", "file"])
+def test_a_key_anywhere_else_in_a_signed_commit_is_still_found(folder, place):
+    good = SIGNATURE.format("PGP")
+    if place == "file":
+        put(folder, "docs/a.md", f"# Top\n{KEY}\n")
+    signed(folder, {"signature": KEY + "\n abcd", "inside the signature": good.replace("=x1Yz", KEY)}.get(place, good), KEY if place == "message" else "Update\n")
+    found = check.history(folder, {FAKE})
+    assert len(found) == 1 and "private key" in found[0] and found[0].startswith("docs/a.md" if place == "file" else "commit ")
+
+
+def test_a_signature_pasted_into_a_message_is_not_ignored(folder):
+    signed(folder, SIGNATURE.format("PGP"), "gpgsig " + SIGNATURE.format("PGP") + "\n")
+    assert len(check.history(folder, {FAKE})) == 1
+
+
+def test_our_git_helper_never_signs(folder, monkeypatch):
+    for n, (name, value) in enumerate({"commit.gpgsign": "true", "tag.gpgsign": "true", "gpg.program": "no-such-program"}.items()):
+        monkeypatch.setenv(f"GIT_CONFIG_KEY_{n}", name)
+        monkeypatch.setenv(f"GIT_CONFIG_VALUE_{n}", value)
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "3")
+    git(folder, "init", "-q")
+    git(folder, "add", "-A")
+    git(folder, "commit", "-qm", "first")
+    assert "gpgsig" not in git(folder, "cat-file", "commit", "HEAD")
+
+
 def test_the_command_fails_on_a_problem_and_passes_without_one(folder, capsys):
     check.main([str(folder)])
     assert "6 files, 0 problems" in capsys.readouterr().out
@@ -196,7 +244,7 @@ def test_ci_runs_everything_on_windows_and_linux_and_can_only_read():
 def test_pages_checks_before_it_builds_and_only_the_last_job_can_publish():
     text = FLOWS["pages"].read_text(encoding="utf-8")
     build, deploy = text.split("\n  deploy:\n")
-    steps = [build.index(s) for s in ("tools/check_public.py", "tools/build_public.py", "actions/upload-pages-artifact@")]
+    steps = [build.index(s) for s in ("tools/check_public.py", "python -m pytest\n", "tools/build_public.py", "actions/upload-pages-artifact@")]
     assert steps == sorted(steps) and "needs: build" in deploy and "actions/deploy-pages@" in deploy
     assert re.findall(r"^ +([\w-]+): (read|write)$", build, re.M) == [("contents", "read")]
     assert re.findall(r"^ +([\w-]+): (read|write)$", deploy, re.M) == [("pages", "write"), ("id-token", "write")]

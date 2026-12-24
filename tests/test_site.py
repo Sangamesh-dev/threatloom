@@ -524,6 +524,27 @@ README_LINKS = {REPO, LIVE, f"{LIVE}explore.html", f"{LIVE}explore.html#G003", "
                 "https://img.shields.io/badge/license-MIT-3A404B", "https://img.shields.io/badge/python-3.12-3A404B"}
 
 
+ASSETS = "https://github.com/user-attachments/assets/"
+VIDEO = re.compile(rf"^{re.escape(ASSETS)}[\w-]+$", re.M)
+COMMENT = "<!-- VIDEO: put the link to the demo video here, alone on its own line. -->"
+CLIP = ASSETS + "1b2c3d4e-0000-4000-8000-00000000abcd"
+
+
+def has_video_or_its_place(text):
+    """The comment, or one video link alone on its own line. Not both."""
+    return (text.count(COMMENT), text.count(ASSETS), len(VIDEO.findall(text))) in ((1, 0, 0), (0, 1, 1))
+
+
+@pytest.mark.parametrize("line", [COMMENT, CLIP])
+def test_the_readme_takes_the_comment_or_one_video_link(line):
+    assert has_video_or_its_place(f"Demo.\n\n{line}\n\n## The problem\n")
+
+
+@pytest.mark.parametrize("lines", ["", f"{CLIP}\n\n{CLIP}2", f"Watch {CLIP}", f"[Video]({CLIP})", f"{COMMENT}\n\n{CLIP}", CLIP.replace("github.com", "example.org")])
+def test_the_readme_takes_nothing_else_in_the_place_of_the_video(lines):
+    assert not has_video_or_its_place(f"Demo.\n\n{lines}\n\n## The problem\n")
+
+
 def test_readme_logo_result_and_links():
     docs = {path: path.read_text(encoding="utf-8") for path in (ROOT / "README.md", *(ROOT / "docs").glob("[AE]*.md"), *(ROOT / "docs/adr").glob("*.md"), *ROOT.glob("SECURITY.md"))}
     for path, words in docs.items():                    # no public doc points at a missing file or heading. test_check_public.py looks for private ones
@@ -536,13 +557,13 @@ def test_readme_logo_result_and_links():
     text = docs[ROOT / "README.md"]
     assert "<picture>" in text and 'alt="ThreatLoom" width="420"' in text and "Every link shows its evidence." in text
     dark = re.findall(r'\(prefers-color-scheme: dark\)" srcset="([^"]+)"', text)
-    assert dark[0].endswith("logo-dark.svg") and dark[1].endswith("g003-dark.png") and "<!-- VIDEO" in text
+    assert dark[0].endswith("logo-dark.svg") and dark[1].endswith("g003-dark.png") and has_video_or_its_place(text)
     start = "47 of 50 shared pieces of evidence were judged justified (94%). The target was at least 48, so it missed by one."
     assert text.split("## Results")[1].replace("**", "").strip().startswith(start)
     assert f"[Explore the evidence in your browser →]({LIVE}explore.html)" in text and "84% to 98%" in text and "(docs/EVALUATION.md)" in text
     label = "Human review by the project owner. The owner reviewed all 50 pieces and made every decision. An LLM was used only to tidy the wording of the written reasons."
     assert label in " ".join(text.split())
-    assert set(re.findall(r'https://[^\s)"<>]+', text)) <= set(site.CREDIT_LINKS) | set(site.OWNER_LINKS) | README_LINKS
+    assert set(re.findall(r'https://[^\s)"<>]+', text)) <= set(site.CREDIT_LINKS) | set(site.OWNER_LINKS) | README_LINKS | set(VIDEO.findall(text))
 
 
 def test_the_readme_diagram_shows_the_same_parts_and_the_same_trust_boundary():

@@ -27,6 +27,9 @@ RULES = {kind: PATTERNS[kind] for kind in ("IPv4 address", "IPv6 address", "emai
     "defanged link": re.compile(r"hxxps?:[^\s\"',]*|[\w.-]*\w[\[({](?:\.|dot|:)[\])}]\w[\w.-]*", re.I), "private key": re.compile("-----" + "BEGIN"),
     "local path": re.compile(r"\b[a-z]:[\\/]+[\w.-]+(?:[\\/]+[\w.-]+)*|/(?:home|Users)/\w+", re.I)}
 OURS = re.compile(r"\bactions/[\w-]+@[0-9a-f]{40}\b|\b\d+\+[\w-]+[@]users\.noreply\.github\.com\b|(?<![\d:])(?:[0-9]{2}:){2}[0-9]{2}(?![\d:])|^(?:tree|parent|object) [0-9a-f]{40}$", re.M)
+# What GitHub adds to a commit made on its website: itself as the committer, and a signature. Only base64 counts as one, so a key can't hide in it.
+SIGNED = re.compile(rb"^gpgsig(?:-sha256)? -{5}BEGIN (PGP|SSH) SIGNATURE-{5}\n(?: [\w+/=]*\n)+? -{5}END \1 SIGNATURE-{5}\n(?: \n)*", re.M)
+WEBSITE = re.compile(rb"^committer GitHub <noreply[@]github\.com> ", re.M)
 MADE_UP = {                                       # in our tests and code. Checked against the real values: none is one
     "8.8.8.8", "8.8.4.4", "1.1.1.1", "1.0.0.1", "9.9.9.9", "127.0.0.1", "10.0.0.1", "10.20.30.40", "203.0.113.9", "1.2.3.4", "1.2.3.5", "1.2.3.9", "1.2.3.77", "1.2.9.1",
     "1::2", "d::af", "d::bef", "2001:db8::1", "fe80:0:0:1", "me@evil", "u@h", "bob@a", "a@b", "ssh-rsa", "ssh-ed25519", "ecdsa-sha2", "private key",
@@ -117,6 +120,12 @@ def problems(folder: Path, raw: set[str] = frozenset()) -> list[str]:
     return [line for name in sorted(on_disk(folder) - set(names)) for line in say(name, ["not on the list"], raw)] + inside(folder, names, raw)
 
 
+def unsigned(commit: bytes) -> bytes:
+    """The commit without those two. Only its header is touched, never the message."""
+    header, gap, message = commit.partition(b"\n\n")
+    return WEBSITE.sub(b"committer ", SIGNED.sub(b"", header + b"\n", count=1), count=1) + gap[1:] + message
+
+
 def history(folder: Path, raw: set[str]) -> list[str]:
     """Every object git still holds, also ones that no commit uses any more."""
     names = set(listed(folder))
@@ -126,8 +135,8 @@ def history(folder: Path, raw: set[str]) -> list[str]:
         key, kind = line.split()
         if kind == "tree":
             continue
-        name = paths.get(key, f"{kind} {key[:8]}")
-        found += say(name, (["not on the list"] if kind == "blob" and name not in names else []) + scan(name, git(folder, "cat-file", kind, key), names, raw), raw)
+        name, data = paths.get(key, f"{kind} {key[:8]}"), git(folder, "cat-file", kind, key)
+        found += say(name, (["not on the list"] if kind == "blob" and name not in names else []) + scan(name, unsigned(data) if kind == "commit" else data, names, raw), raw)
     return found
 
 
