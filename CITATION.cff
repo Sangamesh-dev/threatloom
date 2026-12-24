@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: If you use ThreatLoom, please cite it as below, with the commit you used. Please cite the dataset too.
+type: software
+title: "ThreatLoom: evidence links between SSH honeypot sessions"
+abstract: >-
+  Finds attack scripts shared by different machines in Cowrie SSH honeypot logs,
+  and rare hosts, files and SSH keys that sessions share. It uses fixed rules and
+  shows the evidence for every link.
+authors:
+  - family-names: Dandin
+    given-names: Sangamesh
+license: MIT
+repository-code: "https://github.com/Sangamesh-dev/threatloom"
+url: "https://sangamesh-dev.github.io/threatloom/"
+keywords:
+  - honeypot
+  - cowrie
+  - ssh
+  - threat-intelligence
+references:
+  - type: data
+    title: "Deployment of 160 Cowrie SSH honeypot instances across four distinct configurations"
+    authors:
+      - family-names: Mikuláš
+        given-names: Matúš
+      - family-names: Krajčík
+        given-names: Patrik
+      - family-names: Helebrandt
+        given-names: Pavol
+      - family-names: Kotuliak
+        given-names: Ivan
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://zenodo.org/records/21260400"
+    notes: "Article in Scientific Data: https://doi.org/10.1038/s41597-026-08668-0"

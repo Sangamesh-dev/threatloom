@@ -1,0 +1,6 @@
+# Runtime
+pydantic==2.14.4
+duckdb==2.0.1
+# Tests only
+pytest==9.2.0
+hypothesis==6.177.3

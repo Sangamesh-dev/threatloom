@@ -1,0 +1,342 @@
+{
+ "files": 52,
+ "events": 211706969,
+ "command_groups": 3335646,
+ "groups_with_artefact": 755359,
+ "source_ips": 214783,
+ "command_ips": 21747,
+ "days": 52,
+ "templates": 28357,
+ "top5_share": 0.839,
+ "artefact_groups": 208,
+ "with_2_ips": 55,
+ "usable_A": 37,
+ "usable_B": 20,
+ "usable_C": 20,
+ "usable_A_skeleton": 24,
+ "usable_C_skeleton": 18,
+ "absorbed_C": {
+  "loose_usable": 37,
+  "in_largest": 14,
+  "in_fullest": 14
+ },
+ "absorbed_ip_only": {
+  "loose_usable": 37,
+  "in_largest": 14,
+  "in_fullest": 14
+ },
+ "absorbed_template_only": {
+  "loose_usable": 37,
+  "in_largest": 12,
+  "in_fullest": 12
+ },
+ "A_groups[ips,templates,artefacts,kinds]": [
+  [
+   13519,
+   1961,
+   11101,
+   {
+    "host": 11082,
+    "hash": 18,
+    "key": 1
+   }
+  ],
+  [
+   107,
+   7,
+   185,
+   {
+    "hash": 185
+   }
+  ],
+  [
+   83,
+   5,
+   4,
+   {
+    "hash": 3,
+    "host": 1
+   }
+  ],
+  [
+   55,
+   2,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   41,
+   12,
+   1,
+   {
+    "hash": 1
+   }
+  ],
+  [
+   35,
+   8,
+   2,
+   {
+    "hash": 2
+   }
+  ],
+  [
+   16,
+   2,
+   3,
+   {
+    "hash": 2,
+    "host": 1
+   }
+  ],
+  [
+   7,
+   15,
+   5,
+   {
+    "host": 1,
+    "hash": 4
+   }
+  ],
+  [
+   5,
+   3,
+   37,
+   {
+    "hash": 36,
+    "key": 1
+   }
+  ],
+  [
+   4,
+   20,
+   16,
+   {
+    "host": 3,
+    "hash": 13
+   }
+  ],
+  [
+   4,
+   3,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   4,
+   78,
+   77,
+   {
+    "host": 77
+   }
+  ],
+  [
+   4,
+   2,
+   3,
+   {
+    "hash": 1,
+    "host": 2
+   }
+  ],
+  [
+   3,
+   53,
+   4,
+   {
+    "hash": 3,
+    "host": 1
+   }
+  ],
+  [
+   3,
+   3,
+   7,
+   {
+    "hash": 6,
+    "host": 1
+   }
+  ],
+  [
+   3,
+   5,
+   2,
+   {
+    "hash": 1,
+    "host": 1
+   }
+  ],
+  [
+   3,
+   2,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   3,
+   2,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   2,
+   4,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   2,
+   2,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   2,
+   2,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   2,
+   5,
+   16,
+   {
+    "hash": 15,
+    "host": 1
+   }
+  ],
+  [
+   2,
+   12,
+   13,
+   {
+    "hash": 11,
+    "host": 2
+   }
+  ],
+  [
+   2,
+   5,
+   1,
+   {
+    "host": 1
+   }
+  ],
+  [
+   2,
+   3,
+   1,
+   {
+    "host": 1
+   }
+  ]
+ ],
+ "C_groups[ips,templates,artefacts,kinds]": [
+  [
+   13631,
+   1980,
+   11169,
+   {
+    "host": 11147,
+    "hash": 21,
+    "key": 1
+   }
+  ],
+  [
+   163,
+   9,
+   189,
+   {
+    "hash": 185,
+    "host": 4
+   }
+  ],
+  [
+   83,
+   5,
+   4,
+   {
+    "hash": 3,
+    "host": 1
+   }
+  ],
+  [
+   16,
+   3,
+   5,
+   {
+    "hash": 3,
+    "host": 2
+   }
+  ],
+  [
+   7,
+   15,
+   5,
+   {
+    "host": 1,
+    "hash": 4
+   }
+  ],
+  [
+   5,
+   20,
+   21,
+   {
+    "host": 5,
+    "hash": 16
+   }
+  ],
+  [
+   5,
+   7,
+   14,
+   {
+    "host": 4,
+    "hash": 10
+   }
+  ],
+  [
+   5,
+   3,
+   37,
+   {
+    "hash": 36,
+    "key": 1
+   }
+  ],
+  [
+   4,
+   86,
+   82,
+   {
+    "host": 77,
+    "hash": 4,
+    "key": 1
+   }
+  ],
+  [
+   4,
+   5,
+   11,
+   {
+    "host": 5,
+    "hash": 6
+   }
+  ]
+ ]
+}
