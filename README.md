@@ -39,7 +39,7 @@ ThreatLoom reads the logs of Cowrie honeypots, which are fake SSH servers set up
 
 ## The problem
 
-In 52 days, 160 honeypots recorded 3.3 million sessions with commands, from 21,747 IP addresses. With private values masked, every one of those sessions ran one of 1,514 scripts, and 99% of the IPs ran at least one script that another IP ran too. A tool can group them easily enough, but if it doesn't show its evidence, you can't tell a real link from two strangers who downloaded from the same ordinary website.
+In 52 days, 160 honeypots recorded 3.3 million sessions with commands, from 21,747 IP addresses. After masking, every one of those sessions ran one of 1,514 scripts, and 99% of the IPs ran at least one script that another IP ran too. A tool can group them easily enough, but if it doesn't show its evidence, you can't tell a real link from two strangers who downloaded from the same ordinary website.
 
 ## What's different
 
@@ -71,7 +71,7 @@ Human review by the project owner. The owner reviewed all 50 pieces and made eve
 
 What the linker found in the data:
 
-- 42 script families seen from two or more IPs, holding 121 tooling clusters. The biggest is a large mixed family, and scripts at its opposite ends may not be alike.
+- 42 script families seen from two or more IPs, holding 121 tooling clusters. Family totals also include scripts that were each seen from only one IP, but the 121 clusters leave them out: 73 scripts in 7 families. The biggest is a large mixed family, and scripts at its opposite ends may not be alike.
 - 218 groups of rare shared evidence. 199 of them hold a single piece.
 
 > [!NOTE]
@@ -93,9 +93,9 @@ flowchart LR
     style honeypot stroke-dasharray: 6 5
 ```
 
-1. **Read and mask.** Each session's commands become one script. IPs turn into keyed hashes. Addresses, file names, keys and passwords become labels.
+1. **Read and mask.** Each session's commands become one script. IPs turn into keyed hashes. Addresses, file names, keys and common ways of passing a password become labels, but not all ways. Known gaps are `useradd -p`, `mysql -p`, `wget --password`, and some `echo` or `printf` piped into `chpasswd`. [What this data holds](docs/ARCHITECTURE.md#known-masking-gaps).
 2. **Compare scripts.** Scripts at least 80% alike share a cluster. A chain of steps, each at least 70% alike, makes a family.
-3. **Find rare evidence.** A host, file or SSH key counts if two or more IPs used it, but not more than 1% of all IPs.
+3. **Find rare evidence.** A host, file or SSH key counts if two or more IPs used it, but not more than 1% of all IPs. A download host written without `http://` isn't counted, unless it is an IP address.
 4. **Publish one approved file.** Everything on the hostile side stays on my computer. Only an export that passes the leak scan and gets my approval reaches the website.
 
 The links come from fixed rules, with no machine learning. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full design.

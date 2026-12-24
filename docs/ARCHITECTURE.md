@@ -24,7 +24,7 @@ The website is scanned again after it is built.
 |---|---|---|
 | Read | `threatloom/events.py` | Checks every log line against a strict format and size limits. A rejected line is recorded as a file name, line number and reason, never as text. |
 | Join | `threatloom/sessions.py` | Turns each session's commands into one script. Sessions cut in two at midnight are joined. |
-| Mask | `threatloom/masking.py` | Replaces addresses, links, file names, keys and passwords with labels, and lists the artefacts it found. |
+| Mask | `threatloom/masking.py` | Replaces addresses, links, file names, keys and common ways of passing a password with labels, and lists the artefacts it found. It has [known gaps](#known-masking-gaps). |
 | Store | `threatloom/store.py` | Writes one DuckDB file. Source IPs, sensors and sessions become keyed hashes. |
 | Compare scripts | `threatloom/tooling.py` | Scripts at least 80% alike share a tooling cluster. A chain of steps, each at least 70% alike, makes a script family. |
 | Find shared evidence | `threatloom/evidence.py` | Keeps hosts, files and SSH keys used by two or more IPs. Anything used by more than 1% of all IPs is common and never links. |
@@ -75,10 +75,25 @@ Someone with enough IPs can still make two groups merge, or split one by floodin
 
 IDs in the databases need care too. The ones for shared artefacts are plain hashes, so an IP address could be worked out from them. They count as raw data, and the export uses made-up IDs such as G003 instead.
 
+## Known masking gaps
+
+Common ways of passing a password are masked, but not all. I searched every original command in this data for the known gaps, and found no readable password in any of them.
+
+| Not masked | In this data |
+|---|---|
+| A plain password after `useradd -p` | 25,661 sessions use `useradd -p`, but always with a masked password or a variable |
+| `mysql -p` and `wget --password` | None |
+| `printf` piped into `chpasswd`, and `echo` piped into it through `sudo` or a full path | None |
+| A password written in two parts and piped into `sudo -S` | None |
+
+There can be others I don't know about. That is why the export also hides every unusual word I haven't approved.
+
+A download host written without `http://` or similar isn't counted as evidence, unless it is an IP address. In this data, 8 sessions name one after `tftp` or `ftpget`. Each also has it in a full link, so it was counted.
+
 ## Not done yet
 
 - A third, stronger kind of claim. It returns only if new data gives 20 or more independent groups. This data has 18.
 - A live honeypot. It is planned, not deployed. It would have no outbound access, and would be patched by rebuilding it.
 - Keeping the good lines of a flooded log. Today a file with more than 100,000 bad lines stops the run, which on a live sensor would let an attacker hide activity.
-- One masking gap: a password written in two parts and piped into `sudo -S` isn't hidden. This data has none.
+- The [known masking gaps](#known-masking-gaps), including a password written in two parts and piped into `sudo -S`.
 - Two ideas for the Explore page, neither approved: a Timeline view, and PNG and SVG export of a graph.

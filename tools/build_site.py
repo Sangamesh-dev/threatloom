@@ -26,7 +26,7 @@ OWNER_LINKS = ("https://github.com/Sangamesh-dev", "https://sangamesh-dev.github
 COUNTS = (("211.7 million", "log events"), ("3.3 million", "sessions with commands"), ("160", "honeypots"))     # docs/ARCHITECTURE.md
 TARGET = .95                                                # set before any piece was judged, docs/EVALUATION.md
 COSTS = (("Time", "About 15 minutes", "5.4 seconds"), ("Peak memory", "2.25 GB", "1.38 GB"), ("Database file", "142 MB", "30 MB"))    # docs/ARCHITECTURE.md
-TESTS = 770                                                 # a test counts the suite and compares
+TESTS = 774                                                 # a test counts the suite and compares
 OPEN = 5                                                    # clusters shown open on a family page
 TOTAL_IPS = 21_747                                          # every source IP in the dataset, from docs/ARCHITECTURE.md. Not in the export
 LOOM, WALK = "F07", "G003"                                  # shortcut: the two examples are picked by hand, choose again when the export changes
@@ -208,6 +208,15 @@ def cluster_block(c: dict, twins: list[str], rest: bool = False) -> str:
 </article>"""
 
 
+def left_out(f: dict) -> str:
+    """The totals count every script of the family. The list holds only clusters seen from two or more IPs."""
+    count = f["scripts"] - sum(c["versions"] for c in f["clusters"])
+    if count < 1:
+        return ""
+    seen, them = ("that was", "it") if count == 1 else ("that were each", "them")
+    return f"<p>The totals include {many(count, 'script')} {seen} seen from only one IP. The list of clusters leaves {them} out.</p>\n"
+
+
 def family_page(made: dict, f: dict) -> str:
     alike = defaultdict(list)
     for c in f["clusters"]:
@@ -219,7 +228,7 @@ def family_page(made: dict, f: dict) -> str:
 <p><a href="../families.html">All families</a></p>
 <h1>{f["id"]}: {many(len(f["clusters"]), "cluster")} of similar scripts</h1>
 <p class="lead">Similar tooling observed. {many(f["ips"], "IP")}, {many(f["sessions"], "session")}, {many(f["scripts"], "script")}.</p>
-{warning(made, f) if f["mixed"] else ""}
+{left_out(f)}{warning(made, f) if f["mixed"] else ""}
 </div>
 <div class="case">
 <div class="evidence">
@@ -621,7 +630,7 @@ def overview(made: dict) -> str:
 <h2>From logs to evidence</h2>
 <ol class="story">
 <li><h3>Machines break in and run scripts</h3>
-<p>The honeypots recorded every command that {TOTAL_IPS:,} IP addresses sent. ThreatLoom hides addresses, file names, keys and passwords, then compares the scripts.</p></li>
+<p>The honeypots recorded every command that {TOTAL_IPS:,} IP addresses sent. ThreatLoom hides addresses, file names, keys and common ways of passing a password, then compares the scripts.</p></li>
 <li><h3>Similar scripts become families</h3>
 <p>{esc(made["about"]["headline"])}.</p>
 {warning(made, biggest) if biggest else ""}
@@ -746,7 +755,7 @@ def how_built(made: dict) -> str:
 <ul class="plain">
 <li><strong>Look for stronger links in new data.</strong> A third tier would need a second kind of evidence, close in time, and data with at least 20 independent groups.</li>
 <li><strong>Handle flooded logs before any live honeypot.</strong> Today 100,000 bad lines in a file stop the whole run. On a live honeypot, an attacker could hide behind that.</li>
-<li><strong>Close one masking gap.</strong> A password written in two parts and piped into {code("sudo")} isn’t hidden yet. This data has none.</li>
+<li><strong>Close the masking gaps.</strong> Some aren’t hidden yet, such as a password written in two parts. <a href="about.html#hidden">See the gaps</a></li>
 </ul></section>
 </div>
 </div>"""
@@ -760,9 +769,9 @@ def about(made: dict) -> str:
 <div class="reading">
 <section aria-labelledby="how"><h2 id="how">How it works</h2>
 <ol class="plain">
-<li><strong>Read.</strong> Each session’s commands are joined into one script. Private values are replaced with labels such as {code("<url>")}.</li>
+<li><strong>Read.</strong> Each session’s commands are joined into one script. The kinds of private value I know about are replaced with labels such as {code("<url>")}.</li>
 <li><strong>Compare scripts.</strong> Two scripts are compared by the three-word sequences they share. At least 80% alike makes a cluster, and steps of at least 70% join clusters into a family.</li>
-<li><strong>Find rare evidence.</strong> A host, file or SSH key counts if two or more IPs used it, but not more than 1% of all IPs.</li>
+<li><strong>Find rare evidence.</strong> A host, file or SSH key counts if two or more IPs used it, but not more than 1% of all IPs. A download host that isn’t part of a full web link isn’t counted, unless it is an IP address.</li>
 <li><strong>Join evidence carefully.</strong> Two pieces join a group only if they are different kinds, at least 2 IPs used both, and those IPs are at least half of the ones that used the rarer piece.</li>
 </ol></section>
 <section aria-labelledby="tiers"><h2 id="tiers">The two tiers</h2>
@@ -778,9 +787,11 @@ def about(made: dict) -> str:
 <li><strong>Checking this data before release.</strong> Human review by the project owner, plus a separate AI read.</li>
 </ul></section>
 <section aria-labelledby="hidden"><h2 id="hidden">What is hidden, and why</h2>
-<p>Addresses, keys, passwords, web links and attackers’ file names are hidden. Programs and ordinary system paths such as {code("/tmp")} are shown. Every unusual word in a
+<p>Addresses, keys, web links, attackers’ file names and common ways of passing a password are hidden. Programs and ordinary system paths such as {code("/tmp")} are shown. Every unusual word in a
 script stays {code("[hidden]")} unless the project owner approved it.
 Names like Host 1 and G003 were made up for this site.</p>
+<p><strong>Known gaps.</strong> Common ways of passing a password are hidden, but not all. Masking misses a plain password after {code("useradd -p")}, {code("mysql -p")} or
+{code("wget --password")}, some uses of {code("echo")} or {code("printf")} piped into {code("chpasswd")}, and a password written in two parts for {code("sudo")}. I searched the original commands for these and found no readable password.</p>
 <p>All attacker text is shown as plain text. The site loads nothing from other sites and stores nothing on your device.</p></section>
 <section aria-labelledby="credit"><h2 id="credit">Dataset credit and licences</h2>
 {"".join(f"<p>{linked(line)}</p>" for line in made["about"]["credit"])}</section>

@@ -18,7 +18,7 @@ class Part:
 PARTS = (
     Part("dataset", "Public dataset", "Other researchers published 211.7 million log events from 160 SSH honeypots."),
     Part("validate", "Validate", "Every line must fit a strict format and a size limit. Lines that don’t are rejected and counted."),
-    Part("mask", "Mask", "Addresses, links, keys and passwords in the scripts are swapped for labels before anything is compared."),
+    Part("mask", "Mask", "Addresses, links, keys and common ways of passing a password are swapped for labels before anything is compared."),
     Part("duckdb", "DuckDB", "One database file on my computer. It still holds real hosts and keys, so it is never published."),
     Part("link", "Link", "Fixed rules group similar scripts, and find rare hosts, files and SSH keys that sessions share."),
     Part("evaluate", "Evaluate", "I judged 50 pieces of shared evidence, picked at random."),

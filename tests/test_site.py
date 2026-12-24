@@ -517,6 +517,35 @@ def test_the_number_of_tests_on_the_page_is_the_real_number(built):
     assert site.TESTS == count and f"{count} automated tests" in Reader(built_page(built)).text
 
 
+def test_a_family_page_says_what_its_list_leaves_out(built):
+    says = "The totals include 36 scripts that were each seen from only one IP. The list of clusters leaves them out."
+    assert says in Reader((built / "family/F01.html").read_text(encoding="utf-8")).text
+    assert "only one IP" not in (built / "family/F02.html").read_text(encoding="utf-8")                  # nothing is left out there
+    made = export()
+    one = site.family_page(made, made["families"][0] | {"scripts": 5})
+    assert "The totals include 1 script that was seen from only one IP. The list of clusters leaves it out." in Reader(one).text
+
+
+GAPS = ("useradd -p", "mysql -p", "wget --password", "printf", "chpasswd")
+
+
+def test_every_masking_claim_allows_for_what_it_misses(built):
+    docs = {name: (ROOT / name).read_text(encoding="utf-8") for name in ("README.md", "docs/ARCHITECTURE.md", "docs/adr/0003-mask-before-comparing.md")}
+    site_text = {name: Reader((built / name).read_text(encoding="utf-8")).text for name in ("index.html", "built.html", "about.html")}
+    for name, text in (docs | site_text).items():
+        assert "ommon ways of passing a password" in " ".join(text.split()), name
+        assert not re.search(r"keys(?:,| and) passwords (?:become|are|with|in the scripts)|keys and passwords, then", text), name
+    for name, text in (docs | {"about.html": site_text["about.html"]}).items():
+        assert not [gap for gap in GAPS if gap not in text.replace("`", "")] and "not all" in text, name
+    assert all("without http://" in text.replace("`", "") for text in docs.values())
+    assert "A download host that isn’t part of a full web link isn’t counted" in site_text["about.html"]            # the leak scan allows no bare http:// on the site
+
+
+def test_the_env_example_does_not_promise_a_file_nothing_reads():
+    text = (ROOT / ".env.example").read_text(encoding="utf-8")
+    assert "Nothing reads a .env file" in text and "in your shell" in text and "Copy to .env" not in text and text.endswith("THREATLOOM_HASH_KEY=\n")
+
+
 # The README
 
 REPO, LIVE = "https://github.com/Sangamesh-dev/threatloom", "https://sangamesh-dev.github.io/threatloom/"
@@ -564,6 +593,14 @@ def test_readme_logo_result_and_links():
     label = "Human review by the project owner. The owner reviewed all 50 pieces and made every decision. An LLM was used only to tidy the wording of the written reasons."
     assert label in " ".join(text.split())
     assert set(re.findall(r'https://[^\s)"<>]+', text)) <= set(site.CREDIT_LINKS) | set(site.OWNER_LINKS) | README_LINKS | set(VIDEO.findall(text))
+
+
+def test_the_readme_says_which_scripts_the_clusters_leave_out():
+    families = json.loads((ROOT / "export/demo.json").read_text(encoding="utf-8"))["families"]
+    left = [n for f in families if (n := f["scripts"] - sum(c["versions"] for c in f["clusters"]))]
+    line = next(line for line in (ROOT / "README.md").read_text(encoding="utf-8").splitlines() if "121 tooling clusters" in line)
+    assert sum(len(f["clusters"]) for f in families) == 121 and min(left) > 0
+    assert f"{sum(left)} scripts in {len(left)} families" in line and "only one IP" in line
 
 
 def test_the_readme_diagram_shows_the_same_parts_and_the_same_trust_boundary():
