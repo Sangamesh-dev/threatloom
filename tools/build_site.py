@@ -755,7 +755,7 @@ def how_built(made: dict) -> str:
 <ul class="plain">
 <li><strong>Look for stronger links in new data.</strong> A third tier would need a second kind of evidence, close in time, and data with at least 20 independent groups.</li>
 <li><strong>Handle flooded logs before any live honeypot.</strong> Today 100,000 bad lines in a file stop the whole run. On a live honeypot, an attacker could hide behind that.</li>
-<li><strong>Close the masking gaps.</strong> Some aren’t hidden yet, such as a password written in two parts. <a href="about.html#hidden">See the gaps</a></li>
+<li><strong>Close the masking gaps.</strong> A password written in two parts, for example, isn’t hidden yet. <a href="about.html#hidden">See the gaps</a></li>
 </ul></section>
 </div>
 </div>"""
