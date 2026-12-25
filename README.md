@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/aec21669-4417-4af3-a466-aa8c4cc70fa3
+
 <div align="center">
 
 <picture>
@@ -35,7 +39,10 @@ ThreatLoom reads the logs of Cowrie honeypots, which are fake SSH servers set up
 
 [Explore the evidence in your browser →](https://sangamesh-dev.github.io/threatloom/explore.html) It is a fixed snapshot of one public dataset, not a live feed.
 
-<!-- VIDEO: put the link to the demo video here, alone on its own line. -->
+
+
+https://github.com/user-attachments/assets/09426136-580d-4833-b0e2-d14bea5af42c
+
 
 ## The problem
 
