@@ -80,15 +80,15 @@ What the linker found in the data:
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 24, "subGraphTitleMargin": {"top": 4, "bottom": 12}}}}%%
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
+flowchart TB
     subgraph hostile["Hostile data"]
-        dataset["Public<br/>dataset"] --> validate["Validate"] --> mask["Mask"] --> duckdb["DuckDB"] --> link["Link"] --> evaluate["Evaluate"] --> export["Export<br/>with leak scan"] --> approval["Owner<br/>approval"]
+        dataset["Public dataset"] --> validate["Validate"] --> mask["Mask"] --> duckdb["DuckDB"] --> link["Link"] --> evaluate["Evaluate"] --> export["Export with leak scan"] --> approval["Owner approval"]
     end
     subgraph public["Public-safe data"]
-        site["Static<br/>site"]
+        site["Static site"]
     end
-    approval ==>|"Trust boundary"| site
+    approval ==>|"Trust boundary"| public
     honeypot["Live honeypot<br/>Planned, not deployed"]
     style honeypot stroke-dasharray: 6 5
 ```
@@ -111,7 +111,7 @@ Six decisions, each with its reason and its cost:
 
 ## Quickstart
 
-You need Python 3.12. I have only run this on Windows, so the commands are for PowerShell.
+You need Python 3.12. The tests pass on GitHub's Windows and Linux machines. I have only run the full dataset on Windows, so the commands are for PowerShell.
 
 ```powershell
 git clone https://github.com/Sangamesh-dev/threatloom

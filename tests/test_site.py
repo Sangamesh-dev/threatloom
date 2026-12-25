@@ -614,7 +614,8 @@ def test_the_readme_diagram_shows_the_same_parts_and_the_same_trust_boundary():
     hostile = [part.key for part in arch.PARTS if not part.public]
     assert re.findall(r"(\w+)\[", inside) == hostile and re.findall(r"(\w+)\[", outside) == ["site"]
     assert " --> ".join(hostile) in re.sub(r'\["[^"]+"\]', "", inside)
-    assert re.findall(r"(\w+) ==>.*? (\w+)\n", drawing) == [("approval", "site")] and "Trust boundary" in drawing
+    assert re.findall(r"(\w+) ==>.*? (\w+)\n", drawing) == [("approval", "public")] and "Trust boundary" in drawing
+    assert "subgraph public[" in drawing and "flowchart TB" in drawing          # one long row is unreadable on GitHub, and its zoom buttons cover the end
     assert not re.search(r"honeypot\S* *[-=.]+>|> *honeypot", drawing) and "stroke-dasharray" in drawing
     assert all(link in text for link in site.OWNER_LINKS) and "Built by Sangamesh Dandin" in text
 
