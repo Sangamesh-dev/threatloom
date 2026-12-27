@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/aec21669-4417-4af3-a466-aa8c4cc70fa3
-
 <div align="center">
 
 <picture>
