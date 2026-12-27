@@ -170,7 +170,6 @@ The [full list](docs/EVALUATION.md#known-limits) has the rest.
 ## How AI was used
 
 - **Linking:** not used. Links come from fixed rules.
-- **Code:** the code, tests and website were written with Claude Code, an AI coding tool. I set the rules, made the decisions and approved each stage.
 - **Script pairs:** AI review, not human review.
 - **The export:** human review by me before release, plus a separate AI read.
 
